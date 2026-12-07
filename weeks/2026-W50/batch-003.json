@@ -1,0 +1,4044 @@
+{
+  "schema": "oracolo-ledger/2",
+  "site": "https://oracolo-sepia.vercel.app",
+  "week_id": "2026-W50",
+  "batch_no": 3,
+  "generated_at": "2026-12-07T07:31:56.661Z",
+  "prev_file_sha256": "0928f43e43c898ddfbeac87a09d212b8ad2d00c959c328123d41ce33959116de",
+  "hash_formula": "sha256_hex( question_id | model_id | answer | confidence | rationale_it | created_at_utc ) con '|' come separatore e created_at nel formato YYYY-MM-DDTHH:MM:SS.ffffffZ",
+  "versions": [
+    {
+      "id": "c3",
+      "kind": "context",
+      "source_sha256": "f2718089549b450a7788a8c62e48c293e5a1a2510ea1c56e80ee80cd4644f3ac",
+      "description": "Schema del contesto c3 (condizione B, v2): come c2, ma per le domande meteo solo osservazioni recenti e climatologia, niente previsioni."
+    },
+    {
+      "id": "t5",
+      "kind": "template",
+      "source_sha256": "43bd9997f75ab958bdd1caa603a33ad0b1b8f475bfcf308fecd421efdc48d0ad",
+      "description": "Template v2 dei testi delle domande a fonte strutturata: meteo, calcio, CrimeWatch e le famiglie aggiunte (carburanti MIMIT, cambio BCE, terremoti INGV, qualita' dell'aria, pagine piu' viste di Wikipedia), con le regole di scelta di soglie, date e orari di chiusura."
+    }
+  ],
+  "questions": [
+    {
+      "id": "70719eef-da89-4c1d-94f5-cbf5da4b5f1d",
+      "week_id": "2026-W50",
+      "text_it": "Lecce batterà Sassuolo in Serie A il 12 dicembre?",
+      "text_en": "Will Lecce beat Sassuolo in Serie A on December 12?",
+      "category": "sport",
+      "scope": "italia",
+      "deadline": "2026-12-12T22:59:00+00:00",
+      "event_date": "2026-12-12",
+      "resolve_after": "2026-12-12T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se Lecce vince contro Sassuolo la partita di Serie A in programma il 12 dicembre 2026, con il risultato al termine dei tempi regolamentari riportato da football-data.org. L'esito è NO in caso di pareggio o sconfitta.",
+      "expected_source": "football-data.org: risultato ufficiale della partita",
+      "void_policy": "Se la partita viene rinviata, sospesa o annullata e non si disputa entro 7 giorni dalla data prevista, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "type": "footballdata_match",
+        "kickoff": "2026-12-12T17:00:00Z",
+        "match_id": 558492,
+        "away_team": "Sassuolo",
+        "home_team": "Lecce"
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-12T16:00:00+00:00"
+    },
+    {
+      "id": "142efa6a-2161-4559-9ee6-73b12cfc4011",
+      "week_id": "2026-W50",
+      "text_it": "Como 1907 batterà Bologna in Serie A il 12 dicembre?",
+      "text_en": "Will Como 1907 beat Bologna in Serie A on December 12?",
+      "category": "sport",
+      "scope": "italia",
+      "deadline": "2026-12-12T22:59:00+00:00",
+      "event_date": "2026-12-12",
+      "resolve_after": "2026-12-12T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se Como 1907 vince contro Bologna la partita di Serie A in programma il 12 dicembre 2026, con il risultato al termine dei tempi regolamentari riportato da football-data.org. L'esito è NO in caso di pareggio o sconfitta.",
+      "expected_source": "football-data.org: risultato ufficiale della partita",
+      "void_policy": "Se la partita viene rinviata, sospesa o annullata e non si disputa entro 7 giorni dalla data prevista, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "type": "footballdata_match",
+        "kickoff": "2026-12-12T19:45:00Z",
+        "match_id": 558490,
+        "away_team": "Bologna",
+        "home_team": "Como 1907"
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-12T18:45:00+00:00"
+    },
+    {
+      "id": "24c015e9-70f3-4cdc-a4b7-80b2a1259a1f",
+      "week_id": "2026-W50",
+      "text_it": "La temperatura massima a Verona sarà di almeno 8 °C il 10 dicembre?",
+      "text_en": "Will the maximum temperature in Verona be at least 8 °C on December 10?",
+      "category": "meteo",
+      "scope": "italia",
+      "deadline": "2026-12-10T22:59:00+00:00",
+      "event_date": "2026-12-10",
+      "resolve_after": "2026-12-10T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se la temperatura massima giornaliera a Verona del 10 dicembre 2026 (ora italiana), secondo i dati giornalieri di Open-Meteo per le coordinate 45.4384, 10.9916, è pari o superiore a 8 °C. L'esito è NO se è inferiore. Il dato si legge il giorno dopo.",
+      "expected_source": "Open-Meteo (open-meteo.com): dati meteorologici giornalieri per Verona",
+      "void_policy": "Se Open-Meteo non fornisce il valore entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "op": "gte",
+        "lat": 45.4384,
+        "lon": 10.9916,
+        "city": "Verona",
+        "date": "2026-12-10",
+        "type": "openmeteo_daily",
+        "variable": "temperature_2m_max",
+        "threshold": 8
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-09T23:00:00+00:00"
+    },
+    {
+      "id": "53b90597-bf6d-4c34-9927-0e98c55c5111",
+      "week_id": "2026-W50",
+      "text_it": "La temperatura massima a Milano sarà di almeno 7 °C il 13 dicembre?",
+      "text_en": "Will the maximum temperature in Milano be at least 7 °C on December 13?",
+      "category": "meteo",
+      "scope": "italia",
+      "deadline": "2026-12-13T22:59:00+00:00",
+      "event_date": "2026-12-13",
+      "resolve_after": "2026-12-13T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se la temperatura massima giornaliera a Milano del 13 dicembre 2026 (ora italiana), secondo i dati giornalieri di Open-Meteo per le coordinate 45.4642, 9.19, è pari o superiore a 7 °C. L'esito è NO se è inferiore. Il dato si legge il giorno dopo.",
+      "expected_source": "Open-Meteo (open-meteo.com): dati meteorologici giornalieri per Milano",
+      "void_policy": "Se Open-Meteo non fornisce il valore entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "op": "gte",
+        "lat": 45.4642,
+        "lon": 9.19,
+        "city": "Milano",
+        "date": "2026-12-13",
+        "type": "openmeteo_daily",
+        "variable": "temperature_2m_max",
+        "threshold": 7
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-12T23:00:00+00:00"
+    },
+    {
+      "id": "b2f422c5-0bd8-4c0b-99a3-01937ebddaf3",
+      "week_id": "2026-W50",
+      "text_it": "La temperatura massima a Roma sarà di almeno 13 °C il 12 dicembre?",
+      "text_en": "Will the maximum temperature in Roma be at least 13 °C on December 12?",
+      "category": "meteo",
+      "scope": "italia",
+      "deadline": "2026-12-12T22:59:00+00:00",
+      "event_date": "2026-12-12",
+      "resolve_after": "2026-12-12T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se la temperatura massima giornaliera a Roma del 12 dicembre 2026 (ora italiana), secondo i dati giornalieri di Open-Meteo per le coordinate 41.9028, 12.4964, è pari o superiore a 13 °C. L'esito è NO se è inferiore. Il dato si legge il giorno dopo.",
+      "expected_source": "Open-Meteo (open-meteo.com): dati meteorologici giornalieri per Roma",
+      "void_policy": "Se Open-Meteo non fornisce il valore entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "op": "gte",
+        "lat": 41.9028,
+        "lon": 12.4964,
+        "city": "Roma",
+        "date": "2026-12-12",
+        "type": "openmeteo_daily",
+        "variable": "temperature_2m_max",
+        "threshold": 13
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-11T23:00:00+00:00"
+    },
+    {
+      "id": "95998715-043e-4e8e-807e-bff44e6787b9",
+      "week_id": "2026-W50",
+      "text_it": "La temperatura massima a Palermo sarà di almeno 16 °C il 13 dicembre?",
+      "text_en": "Will the maximum temperature in Palermo be at least 16 °C on December 13?",
+      "category": "meteo",
+      "scope": "italia",
+      "deadline": "2026-12-13T22:59:00+00:00",
+      "event_date": "2026-12-13",
+      "resolve_after": "2026-12-13T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se la temperatura massima giornaliera a Palermo del 13 dicembre 2026 (ora italiana), secondo i dati giornalieri di Open-Meteo per le coordinate 38.1157, 13.3615, è pari o superiore a 16 °C. L'esito è NO se è inferiore. Il dato si legge il giorno dopo.",
+      "expected_source": "Open-Meteo (open-meteo.com): dati meteorologici giornalieri per Palermo",
+      "void_policy": "Se Open-Meteo non fornisce il valore entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "op": "gte",
+        "lat": 38.1157,
+        "lon": 13.3615,
+        "city": "Palermo",
+        "date": "2026-12-13",
+        "type": "openmeteo_daily",
+        "variable": "temperature_2m_max",
+        "threshold": 16
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-12T23:00:00+00:00"
+    },
+    {
+      "id": "b3fb1944-04ff-4f1f-9f75-d1c89eb87378",
+      "week_id": "2026-W50",
+      "text_it": "La temperatura massima a Napoli sarà di almeno 14 °C il 10 dicembre?",
+      "text_en": "Will the maximum temperature in Napoli be at least 14 °C on December 10?",
+      "category": "meteo",
+      "scope": "italia",
+      "deadline": "2026-12-10T22:59:00+00:00",
+      "event_date": "2026-12-10",
+      "resolve_after": "2026-12-10T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se la temperatura massima giornaliera a Napoli del 10 dicembre 2026 (ora italiana), secondo i dati giornalieri di Open-Meteo per le coordinate 40.8518, 14.2681, è pari o superiore a 14 °C. L'esito è NO se è inferiore. Il dato si legge il giorno dopo.",
+      "expected_source": "Open-Meteo (open-meteo.com): dati meteorologici giornalieri per Napoli",
+      "void_policy": "Se Open-Meteo non fornisce il valore entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "op": "gte",
+        "lat": 40.8518,
+        "lon": 14.2681,
+        "city": "Napoli",
+        "date": "2026-12-10",
+        "type": "openmeteo_daily",
+        "variable": "temperature_2m_max",
+        "threshold": 14
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-09T23:00:00+00:00"
+    },
+    {
+      "id": "c97e3658-d28e-4d4b-a7d5-6af0e939c309",
+      "week_id": "2026-W50",
+      "text_it": "La temperatura massima a Torino sarà di almeno 8 °C il 12 dicembre?",
+      "text_en": "Will the maximum temperature in Torino be at least 8 °C on December 12?",
+      "category": "meteo",
+      "scope": "italia",
+      "deadline": "2026-12-12T22:59:00+00:00",
+      "event_date": "2026-12-12",
+      "resolve_after": "2026-12-12T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se la temperatura massima giornaliera a Torino del 12 dicembre 2026 (ora italiana), secondo i dati giornalieri di Open-Meteo per le coordinate 45.0703, 7.6869, è pari o superiore a 8 °C. L'esito è NO se è inferiore. Il dato si legge il giorno dopo.",
+      "expected_source": "Open-Meteo (open-meteo.com): dati meteorologici giornalieri per Torino",
+      "void_policy": "Se Open-Meteo non fornisce il valore entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "op": "gte",
+        "lat": 45.0703,
+        "lon": 7.6869,
+        "city": "Torino",
+        "date": "2026-12-12",
+        "type": "openmeteo_daily",
+        "variable": "temperature_2m_max",
+        "threshold": 8
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-11T23:00:00+00:00"
+    },
+    {
+      "id": "fd2b9555-6de5-49a5-8497-233253543ea9",
+      "week_id": "2026-W50",
+      "text_it": "Pioverà almeno 1 mm a Napoli il 11 dicembre?",
+      "text_en": "Will it rain at least 1 mm in Napoli on December 11?",
+      "category": "meteo",
+      "scope": "italia",
+      "deadline": "2026-12-11T22:59:00+00:00",
+      "event_date": "2026-12-11",
+      "resolve_after": "2026-12-11T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se la precipitazione totale giornaliera a Napoli del 11 dicembre 2026 (ora italiana), secondo i dati giornalieri di Open-Meteo per le coordinate 40.8518, 14.2681, è pari o superiore a 1,0 mm. L'esito è NO se è inferiore. Il dato si legge il giorno dopo.",
+      "expected_source": "Open-Meteo (open-meteo.com): dati meteorologici giornalieri per Napoli",
+      "void_policy": "Se Open-Meteo non fornisce il valore entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "op": "gte",
+        "lat": 40.8518,
+        "lon": 14.2681,
+        "city": "Napoli",
+        "date": "2026-12-11",
+        "type": "openmeteo_daily",
+        "variable": "precipitation_sum",
+        "threshold": 1
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-10T23:00:00+00:00"
+    },
+    {
+      "id": "54a2ee8d-c184-4d20-842a-e8bb34b2e155",
+      "week_id": "2026-W50",
+      "text_it": "Pioverà almeno 1 mm a Roma il 11 dicembre?",
+      "text_en": "Will it rain at least 1 mm in Roma on December 11?",
+      "category": "meteo",
+      "scope": "italia",
+      "deadline": "2026-12-11T22:59:00+00:00",
+      "event_date": "2026-12-11",
+      "resolve_after": "2026-12-11T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se la precipitazione totale giornaliera a Roma del 11 dicembre 2026 (ora italiana), secondo i dati giornalieri di Open-Meteo per le coordinate 41.9028, 12.4964, è pari o superiore a 1,0 mm. L'esito è NO se è inferiore. Il dato si legge il giorno dopo.",
+      "expected_source": "Open-Meteo (open-meteo.com): dati meteorologici giornalieri per Roma",
+      "void_policy": "Se Open-Meteo non fornisce il valore entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "op": "gte",
+        "lat": 41.9028,
+        "lon": 12.4964,
+        "city": "Roma",
+        "date": "2026-12-11",
+        "type": "openmeteo_daily",
+        "variable": "precipitation_sum",
+        "threshold": 1
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-10T23:00:00+00:00"
+    },
+    {
+      "id": "36582f71-3a7e-4a18-adfa-8aae5ffc1b3d",
+      "week_id": "2026-W50",
+      "text_it": "Pioverà almeno 1 mm a Palermo il 13 dicembre?",
+      "text_en": "Will it rain at least 1 mm in Palermo on December 13?",
+      "category": "meteo",
+      "scope": "italia",
+      "deadline": "2026-12-13T22:59:00+00:00",
+      "event_date": "2026-12-13",
+      "resolve_after": "2026-12-13T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se la precipitazione totale giornaliera a Palermo del 13 dicembre 2026 (ora italiana), secondo i dati giornalieri di Open-Meteo per le coordinate 38.1157, 13.3615, è pari o superiore a 1,0 mm. L'esito è NO se è inferiore. Il dato si legge il giorno dopo.",
+      "expected_source": "Open-Meteo (open-meteo.com): dati meteorologici giornalieri per Palermo",
+      "void_policy": "Se Open-Meteo non fornisce il valore entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "op": "gte",
+        "lat": 38.1157,
+        "lon": 13.3615,
+        "city": "Palermo",
+        "date": "2026-12-13",
+        "type": "openmeteo_daily",
+        "variable": "precipitation_sum",
+        "threshold": 1
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-12T23:00:00+00:00"
+    },
+    {
+      "id": "d1bf23c7-76c6-4439-89d0-1ae60d9ea576",
+      "week_id": "2026-W50",
+      "text_it": "Udinese batterà Frosinone in Serie A il 11 dicembre?",
+      "text_en": "Will Udinese beat Frosinone in Serie A on December 11?",
+      "category": "sport",
+      "scope": "italia",
+      "deadline": "2026-12-11T22:59:00+00:00",
+      "event_date": "2026-12-11",
+      "resolve_after": "2026-12-11T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se Udinese vince contro Frosinone la partita di Serie A in programma il 11 dicembre 2026, con il risultato al termine dei tempi regolamentari riportato da football-data.org. L'esito è NO in caso di pareggio o sconfitta.",
+      "expected_source": "football-data.org: risultato ufficiale della partita",
+      "void_policy": "Se la partita viene rinviata, sospesa o annullata e non si disputa entro 7 giorni dalla data prevista, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "type": "footballdata_match",
+        "kickoff": "2026-12-11T19:45:00Z",
+        "match_id": 558491,
+        "away_team": "Frosinone",
+        "home_team": "Udinese"
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-11T18:45:00+00:00"
+    },
+    {
+      "id": "31734b47-2fb5-41f8-b334-1519145aa993",
+      "week_id": "2026-W50",
+      "text_it": "Cagliari batterà Venezia FC in Serie A il 12 dicembre?",
+      "text_en": "Will Cagliari beat Venezia FC in Serie A on December 12?",
+      "category": "sport",
+      "scope": "italia",
+      "deadline": "2026-12-12T22:59:00+00:00",
+      "event_date": "2026-12-12",
+      "resolve_after": "2026-12-12T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se Cagliari vince contro Venezia FC la partita di Serie A in programma il 12 dicembre 2026, con il risultato al termine dei tempi regolamentari riportato da football-data.org. L'esito è NO in caso di pareggio o sconfitta.",
+      "expected_source": "football-data.org: risultato ufficiale della partita",
+      "void_policy": "Se la partita viene rinviata, sospesa o annullata e non si disputa entro 7 giorni dalla data prevista, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "type": "footballdata_match",
+        "kickoff": "2026-12-12T14:00:00Z",
+        "match_id": 558494,
+        "away_team": "Venezia FC",
+        "home_team": "Cagliari"
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-12T13:00:00+00:00"
+    },
+    {
+      "id": "139af8d9-8124-4a07-aaa9-3d00786b5f77",
+      "week_id": "2026-W50",
+      "text_it": "Lazio batterà Roma in Serie A il 13 dicembre?",
+      "text_en": "Will Lazio beat Roma in Serie A on December 13?",
+      "category": "sport",
+      "scope": "italia",
+      "deadline": "2026-12-13T22:59:00+00:00",
+      "event_date": "2026-12-13",
+      "resolve_after": "2026-12-13T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se Lazio vince contro Roma la partita di Serie A in programma il 13 dicembre 2026, con il risultato al termine dei tempi regolamentari riportato da football-data.org. L'esito è NO in caso di pareggio o sconfitta.",
+      "expected_source": "football-data.org: risultato ufficiale della partita",
+      "void_policy": "Se la partita viene rinviata, sospesa o annullata e non si disputa entro 7 giorni dalla data prevista, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "type": "footballdata_match",
+        "kickoff": "2026-12-13T11:30:00Z",
+        "match_id": 558498,
+        "away_team": "Roma",
+        "home_team": "Lazio"
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-13T10:30:00+00:00"
+    },
+    {
+      "id": "4e6ee00b-fe04-4ce2-86eb-ebfb81ead31e",
+      "week_id": "2026-W50",
+      "text_it": "Inter batterà Torino in Serie A il 13 dicembre?",
+      "text_en": "Will Inter beat Torino in Serie A on December 13?",
+      "category": "sport",
+      "scope": "italia",
+      "deadline": "2026-12-13T22:59:00+00:00",
+      "event_date": "2026-12-13",
+      "resolve_after": "2026-12-13T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se Inter vince contro Torino la partita di Serie A in programma il 13 dicembre 2026, con il risultato al termine dei tempi regolamentari riportato da football-data.org. L'esito è NO in caso di pareggio o sconfitta.",
+      "expected_source": "football-data.org: risultato ufficiale della partita",
+      "void_policy": "Se la partita viene rinviata, sospesa o annullata e non si disputa entro 7 giorni dalla data prevista, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "type": "footballdata_match",
+        "kickoff": "2026-12-13T14:00:00Z",
+        "match_id": 558495,
+        "away_team": "Torino",
+        "home_team": "Inter"
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-13T13:00:00+00:00"
+    },
+    {
+      "id": "c8aa8f9d-e96b-4ce1-9eea-1f92f7932ee4",
+      "week_id": "2026-W50",
+      "text_it": "Nella settimana dal 8 dicembre al 14 dicembre 2026, CrimeWatch registrerà almeno 7 furti in tutta la provincia di Verona?",
+      "text_en": "In the week from December 8 to December 14, 2026, will CrimeWatch record at least 7 thefts in the whole province of Verona?",
+      "category": "verona_furto",
+      "scope": "verona",
+      "deadline": "2026-12-14T22:59:00+00:00",
+      "event_date": "2026-12-14",
+      "resolve_after": "2026-12-18T23:00:00+00:00",
+      "resolution_criteria": "L'esito e' SI' se CrimeWatch registra almeno 7 eventi di categoria \"furto\" nella provincia di Verona, con data del fatto dal 2026-12-08 al 2026-12-14; altrimenti NO. Il conteggio si fa il 2026-12-19, cioe' 5 giorni dopo la chiusura del periodo, perche' CrimeWatch registra i fatti con un ritardo mediano di circa 2,6 giorni.",
+      "expected_source": "CrimeWatch: osservatorio sulla criminalità di Verona (aggregazione da fonti pubbliche), tabella eventi",
+      "void_policy": "Se la raccolta di CrimeWatch non risulta attiva dopo la chiusura del periodo, la domanda resta senza esito (non risolta) e non riceve punteggio.",
+      "resolution_spec": {
+        "op": "gte",
+        "to": "2026-12-14",
+        "from": "2026-12-08",
+        "type": "crimewatch_count",
+        "zona": "tutte",
+        "categoria": "furto",
+        "threshold": 7
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-07T23:00:00+00:00"
+    },
+    {
+      "id": "cd229c5b-8fd0-4590-b6de-eb3d79f5a125",
+      "week_id": "2026-W50",
+      "text_it": "Nella settimana dal 8 dicembre al 14 dicembre 2026, CrimeWatch registrerà almeno 6 episodi di spaccio in tutta la provincia di Verona?",
+      "text_en": "In the week from December 8 to December 14, 2026, will CrimeWatch record at least 6 drug dealing cases in the whole province of Verona?",
+      "category": "verona_spaccio",
+      "scope": "verona",
+      "deadline": "2026-12-14T22:59:00+00:00",
+      "event_date": "2026-12-14",
+      "resolve_after": "2026-12-18T23:00:00+00:00",
+      "resolution_criteria": "L'esito e' SI' se CrimeWatch registra almeno 6 eventi di categoria \"spaccio\" nella provincia di Verona, con data del fatto dal 2026-12-08 al 2026-12-14; altrimenti NO. Il conteggio si fa il 2026-12-19, cioe' 5 giorni dopo la chiusura del periodo, perche' CrimeWatch registra i fatti con un ritardo mediano di circa 2,6 giorni.",
+      "expected_source": "CrimeWatch: osservatorio sulla criminalità di Verona (aggregazione da fonti pubbliche), tabella eventi",
+      "void_policy": "Se la raccolta di CrimeWatch non risulta attiva dopo la chiusura del periodo, la domanda resta senza esito (non risolta) e non riceve punteggio.",
+      "resolution_spec": {
+        "op": "gte",
+        "to": "2026-12-14",
+        "from": "2026-12-08",
+        "type": "crimewatch_count",
+        "zona": "tutte",
+        "categoria": "spaccio",
+        "threshold": 6
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-07T23:00:00+00:00"
+    },
+    {
+      "id": "2948b8fe-9188-43f2-910b-68ecd2337793",
+      "week_id": "2026-W50",
+      "text_it": "Nella settimana dal 8 dicembre al 14 dicembre 2026, CrimeWatch registrerà almeno 5 eventi di ordine pubblico in tutta la provincia di Verona?",
+      "text_en": "In the week from December 8 to December 14, 2026, will CrimeWatch record at least 5 public order events in the whole province of Verona?",
+      "category": "verona_ordine_pubblico",
+      "scope": "verona",
+      "deadline": "2026-12-14T22:59:00+00:00",
+      "event_date": "2026-12-14",
+      "resolve_after": "2026-12-18T23:00:00+00:00",
+      "resolution_criteria": "L'esito e' SI' se CrimeWatch registra almeno 5 eventi di categoria \"ordine_pubblico\" nella provincia di Verona, con data del fatto dal 2026-12-08 al 2026-12-14; altrimenti NO. Il conteggio si fa il 2026-12-19, cioe' 5 giorni dopo la chiusura del periodo, perche' CrimeWatch registra i fatti con un ritardo mediano di circa 2,6 giorni.",
+      "expected_source": "CrimeWatch: osservatorio sulla criminalità di Verona (aggregazione da fonti pubbliche), tabella eventi",
+      "void_policy": "Se la raccolta di CrimeWatch non risulta attiva dopo la chiusura del periodo, la domanda resta senza esito (non risolta) e non riceve punteggio.",
+      "resolution_spec": {
+        "op": "gte",
+        "to": "2026-12-14",
+        "from": "2026-12-08",
+        "type": "crimewatch_count",
+        "zona": "tutte",
+        "categoria": "ordine_pubblico",
+        "threshold": 5
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-07T23:00:00+00:00"
+    },
+    {
+      "id": "f699c89d-2af9-4267-8137-073e421561a6",
+      "week_id": "2026-W50",
+      "text_it": "Nella settimana dal 8 dicembre al 14 dicembre 2026, CrimeWatch registrerà almeno 3 episodi di spaccio nel comune di Verona?",
+      "text_en": "In the week from December 8 to December 14, 2026, will CrimeWatch record at least 3 drug dealing cases in the municipality of Verona?",
+      "category": "verona_spaccio",
+      "scope": "verona",
+      "deadline": "2026-12-14T22:59:00+00:00",
+      "event_date": "2026-12-14",
+      "resolve_after": "2026-12-18T23:00:00+00:00",
+      "resolution_criteria": "L'esito e' SI' se CrimeWatch registra almeno 3 eventi di categoria \"spaccio\" nel comune di Verona, con data del fatto dal 2026-12-08 al 2026-12-14; altrimenti NO. Il conteggio si fa il 2026-12-19, cioe' 5 giorni dopo la chiusura del periodo, perche' CrimeWatch registra i fatti con un ritardo mediano di circa 2,6 giorni.",
+      "expected_source": "CrimeWatch: osservatorio sulla criminalità di Verona (aggregazione da fonti pubbliche), tabella eventi",
+      "void_policy": "Se la raccolta di CrimeWatch non risulta attiva dopo la chiusura del periodo, la domanda resta senza esito (non risolta) e non riceve punteggio.",
+      "resolution_spec": {
+        "op": "gte",
+        "to": "2026-12-14",
+        "from": "2026-12-08",
+        "type": "crimewatch_count",
+        "zona": "citta",
+        "categoria": "spaccio",
+        "threshold": 3
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-07T23:00:00+00:00"
+    },
+    {
+      "id": "899de83c-7772-4034-8446-b6a1cb1b776c",
+      "week_id": "2026-W50",
+      "text_it": "Nella settimana dal 8 dicembre al 14 dicembre 2026, CrimeWatch registrerà almeno 3 eventi di ordine pubblico nel comune di Verona?",
+      "text_en": "In the week from December 8 to December 14, 2026, will CrimeWatch record at least 3 public order events in the municipality of Verona?",
+      "category": "verona_ordine_pubblico",
+      "scope": "verona",
+      "deadline": "2026-12-14T22:59:00+00:00",
+      "event_date": "2026-12-14",
+      "resolve_after": "2026-12-18T23:00:00+00:00",
+      "resolution_criteria": "L'esito e' SI' se CrimeWatch registra almeno 3 eventi di categoria \"ordine_pubblico\" nel comune di Verona, con data del fatto dal 2026-12-08 al 2026-12-14; altrimenti NO. Il conteggio si fa il 2026-12-19, cioe' 5 giorni dopo la chiusura del periodo, perche' CrimeWatch registra i fatti con un ritardo mediano di circa 2,6 giorni.",
+      "expected_source": "CrimeWatch: osservatorio sulla criminalità di Verona (aggregazione da fonti pubbliche), tabella eventi",
+      "void_policy": "Se la raccolta di CrimeWatch non risulta attiva dopo la chiusura del periodo, la domanda resta senza esito (non risolta) e non riceve punteggio.",
+      "resolution_spec": {
+        "op": "gte",
+        "to": "2026-12-14",
+        "from": "2026-12-08",
+        "type": "crimewatch_count",
+        "zona": "citta",
+        "categoria": "ordine_pubblico",
+        "threshold": 3
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-07T23:00:00+00:00"
+    },
+    {
+      "id": "1b849d1f-a5ec-4662-9e39-ad32d24795a6",
+      "week_id": "2026-W50",
+      "text_it": "Nella settimana dal 8 dicembre al 14 dicembre 2026, CrimeWatch registrerà almeno 9 aggressioni in tutta la provincia di Verona?",
+      "text_en": "In the week from December 8 to December 14, 2026, will CrimeWatch record at least 9 assaults in the whole province of Verona?",
+      "category": "verona_aggressione",
+      "scope": "verona",
+      "deadline": "2026-12-14T22:59:00+00:00",
+      "event_date": "2026-12-14",
+      "resolve_after": "2026-12-18T23:00:00+00:00",
+      "resolution_criteria": "L'esito e' SI' se CrimeWatch registra almeno 9 eventi di categoria \"aggressione\" nella provincia di Verona, con data del fatto dal 2026-12-08 al 2026-12-14; altrimenti NO. Il conteggio si fa il 2026-12-19, cioe' 5 giorni dopo la chiusura del periodo, perche' CrimeWatch registra i fatti con un ritardo mediano di circa 2,6 giorni.",
+      "expected_source": "CrimeWatch: osservatorio sulla criminalità di Verona (aggregazione da fonti pubbliche), tabella eventi",
+      "void_policy": "Se la raccolta di CrimeWatch non risulta attiva dopo la chiusura del periodo, la domanda resta senza esito (non risolta) e non riceve punteggio.",
+      "resolution_spec": {
+        "op": "gte",
+        "to": "2026-12-14",
+        "from": "2026-12-08",
+        "type": "crimewatch_count",
+        "zona": "tutte",
+        "categoria": "aggressione",
+        "threshold": 9
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-07T23:00:00+00:00"
+    },
+    {
+      "id": "d2afc83c-f1d0-407d-8623-6fc4bcc0f34e",
+      "week_id": "2026-W50",
+      "text_it": "Nell'estrazione del MIMIT del 11 dicembre 2026, il prezzo medio nazionale di benzina in modalità self sarà di almeno 1,900 €/litro?",
+      "text_en": "In the MIMIT extraction of December 11, 2026, will the national average self-service price of petrol be at least 1,900 €/litre?",
+      "category": "economia",
+      "scope": "italia",
+      "deadline": "2026-12-11T22:59:00+00:00",
+      "event_date": "2026-12-11",
+      "resolve_after": "2026-12-12T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se, nel file «prezzo alle 8» dei prezzi dei carburanti pubblicato dal Ministero delle Imprese e del Made in Italy (MIMIT) con l'etichetta «Estrazione del 11 dicembre 2026», la media aritmetica dei prezzi di benzina in modalità self (campo isSelf = 1), su tutti gli impianti, escludendo i prezzi fuori dall'intervallo 0,5-4 €/litro, è pari o superiore a 1,900 €/litro. L'esito è NO se è inferiore. Il file con quell'etichetta si legge nei giorni successivi alla data.",
+      "expected_source": "MIMIT (mimit.gov.it): open data dei prezzi praticati dagli impianti di distribuzione, file prezzo_alle_8.csv",
+      "void_policy": "Se il file con l'etichetta indicata non è disponibile alla lettura (il MIMIT pubblica un solo file alla volta) entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "date": "2026-12-11",
+        "fuel": "benzina",
+        "type": "mimit_fuel_mean",
+        "threshold": 1.9,
+        "period_terms": [
+          "11 dicembre",
+          "11 dicembre 2026"
+        ],
+        "indicator_terms": [
+          "benzina",
+          "self"
+        ]
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-09T23:00:00+00:00"
+    },
+    {
+      "id": "585e119c-2a2f-4ef5-b5c2-ea51f0c3fae9",
+      "week_id": "2026-W50",
+      "text_it": "Nell'estrazione del MIMIT del 11 dicembre 2026, il prezzo medio nazionale di gasolio in modalità self sarà di almeno 2,175 €/litro?",
+      "text_en": "In the MIMIT extraction of December 11, 2026, will the national average self-service price of diesel be at least 2,175 €/litre?",
+      "category": "economia",
+      "scope": "italia",
+      "deadline": "2026-12-11T22:59:00+00:00",
+      "event_date": "2026-12-11",
+      "resolve_after": "2026-12-12T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se, nel file «prezzo alle 8» dei prezzi dei carburanti pubblicato dal Ministero delle Imprese e del Made in Italy (MIMIT) con l'etichetta «Estrazione del 11 dicembre 2026», la media aritmetica dei prezzi di gasolio in modalità self (campo isSelf = 1), su tutti gli impianti, escludendo i prezzi fuori dall'intervallo 0,5-4 €/litro, è pari o superiore a 2,175 €/litro. L'esito è NO se è inferiore. Il file con quell'etichetta si legge nei giorni successivi alla data.",
+      "expected_source": "MIMIT (mimit.gov.it): open data dei prezzi praticati dagli impianti di distribuzione, file prezzo_alle_8.csv",
+      "void_policy": "Se il file con l'etichetta indicata non è disponibile alla lettura (il MIMIT pubblica un solo file alla volta) entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "date": "2026-12-11",
+        "fuel": "gasolio",
+        "type": "mimit_fuel_mean",
+        "threshold": 2.175,
+        "period_terms": [
+          "11 dicembre",
+          "11 dicembre 2026"
+        ],
+        "indicator_terms": [
+          "gasolio",
+          "self"
+        ]
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-09T23:00:00+00:00"
+    },
+    {
+      "id": "c73c7d85-18d2-4aad-8845-d13cd904c292",
+      "week_id": "2026-W50",
+      "text_it": "Nel periodo dal 8 dicembre al 14 dicembre 2026 (compresi) l'INGV registrerà almeno un terremoto di magnitudo 4,0 o superiore nell'area dell'Italia?",
+      "text_en": "From December 8 to December 14, 2026 (inclusive), will INGV record at least one earthquake of magnitude 4.0 or higher in the Italian area?",
+      "category": "ambiente",
+      "scope": "italia",
+      "deadline": "2026-12-14T22:59:00+00:00",
+      "event_date": "2026-12-14",
+      "resolve_after": "2026-12-15T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se il catalogo degli eventi sismici dell'INGV (servizio FDSN) contiene almeno un evento di tipo terremoto con magnitudo (di qualsiasi tipo) pari o superiore a 4,0, con epicentro nel rettangolo di latitudine 35-48 e longitudine 6-19 gradi, con tempo origine tra le 00:00 del 8 dicembre e le 23:59 del 14 dicembre 2026 (ora italiana). L'esito è NO altrimenti. Il catalogo si legge due giorni dopo la fine del periodo.",
+      "expected_source": "INGV (webservices.ingv.it): catalogo degli eventi sismici, servizio fdsnws-event",
+      "void_policy": "Se il servizio INGV non è consultabile entro 7 giorni dalla fine del periodo, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "to": "2026-12-14",
+        "mag": 4,
+        "from": "2026-12-08",
+        "type": "ingv_quake",
+        "period_terms": [
+          "8 dicembre",
+          "14 dicembre",
+          "14 dicembre 2026"
+        ],
+        "indicator_terms": [
+          "terremoto",
+          "terremoti",
+          "sisma"
+        ]
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-07T23:00:00+00:00"
+    },
+    {
+      "id": "a0e19873-4c53-4a58-b5d2-a57903ce5677",
+      "week_id": "2026-W50",
+      "text_it": "Il PM10 medio giornaliero a Milano del 10 dicembre 2026 sarà di almeno 40 µg/m³ secondo il modello europeo CAMS?",
+      "text_en": "Will the daily mean PM10 in Milano on December 10, 2026 be at least 40 µg/m³ according to the European CAMS model?",
+      "category": "ambiente",
+      "scope": "italia",
+      "deadline": "2026-12-10T22:59:00+00:00",
+      "event_date": "2026-12-10",
+      "resolve_after": "2026-12-11T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se la media delle 24 concentrazioni orarie di PM10 del 10 dicembre 2026 (ora italiana) a Milano, secondo i dati del modello di qualità dell'aria europeo CAMS distribuiti da Open-Meteo per le coordinate 45.4642, 9.19, è pari o superiore a 40 µg/m³. L'esito è NO se è inferiore. È una stima di modello, non la misura di una centralina. Il dato si legge due giorni dopo.",
+      "expected_source": "Open-Meteo (open-meteo.com), qualità dell'aria: modello CAMS Europe, PM10 orario per Milano",
+      "void_policy": "Se Open-Meteo non fornisce tutti i valori orari del giorno entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "lat": 45.4642,
+        "lon": 9.19,
+        "city": "Milano",
+        "date": "2026-12-10",
+        "type": "openmeteo_airquality",
+        "threshold": 40,
+        "period_terms": [
+          "10 dicembre",
+          "10 dicembre 2026"
+        ],
+        "indicator_terms": [
+          "PM10",
+          "polveri sottili",
+          "qualità dell'aria"
+        ]
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-09T23:00:00+00:00"
+    },
+    {
+      "id": "e83707dd-46c5-4ec1-866c-39c9a4faee8c",
+      "week_id": "2026-W50",
+      "text_it": "Il PM10 medio giornaliero a Verona del 11 dicembre 2026 sarà di almeno 30 µg/m³ secondo il modello europeo CAMS?",
+      "text_en": "Will the daily mean PM10 in Verona on December 11, 2026 be at least 30 µg/m³ according to the European CAMS model?",
+      "category": "ambiente",
+      "scope": "italia",
+      "deadline": "2026-12-11T22:59:00+00:00",
+      "event_date": "2026-12-11",
+      "resolve_after": "2026-12-12T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se la media delle 24 concentrazioni orarie di PM10 del 11 dicembre 2026 (ora italiana) a Verona, secondo i dati del modello di qualità dell'aria europeo CAMS distribuiti da Open-Meteo per le coordinate 45.4384, 10.9916, è pari o superiore a 30 µg/m³. L'esito è NO se è inferiore. È una stima di modello, non la misura di una centralina. Il dato si legge due giorni dopo.",
+      "expected_source": "Open-Meteo (open-meteo.com), qualità dell'aria: modello CAMS Europe, PM10 orario per Verona",
+      "void_policy": "Se Open-Meteo non fornisce tutti i valori orari del giorno entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "lat": 45.4384,
+        "lon": 10.9916,
+        "city": "Verona",
+        "date": "2026-12-11",
+        "type": "openmeteo_airquality",
+        "threshold": 30,
+        "period_terms": [
+          "11 dicembre",
+          "11 dicembre 2026"
+        ],
+        "indicator_terms": [
+          "PM10",
+          "polveri sottili",
+          "qualità dell'aria"
+        ]
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-10T23:00:00+00:00"
+    },
+    {
+      "id": "3b20b8b9-ee50-4d40-82c6-a84eae557ad8",
+      "week_id": "2026-W50",
+      "text_it": "La pagina «Michael Caine» di Wikipedia in italiano sarà tra le 10 più visitate il 10 dicembre 2026?",
+      "text_en": "Will the Italian Wikipedia page «Michael Caine» be among the 10 most viewed on December 10, 2026?",
+      "category": "cultura",
+      "scope": "italia",
+      "deadline": "2026-12-10T22:59:00+00:00",
+      "event_date": "2026-12-10",
+      "resolve_after": "2026-12-11T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se la pagina «Michael Caine» di it.wikipedia.org è tra le prime 10 della classifica giornaliera delle pagine più visitate (accesso da tutte le piattaforme, giorno UTC 10 dicembre 2026, pubblicata da Wikimedia), dopo aver escluso la Pagina principale e le pagine con prefisso di spazio dei nomi (Speciale:, Wikipedia:, Aiuto:, File:, Categoria:, Portale:, Template: e simili). L'esito è NO altrimenti. La classifica si legge due giorni dopo.",
+      "expected_source": "Wikimedia (wikimedia.org): API delle visite alle pagine, classifica giornaliera di it.wikipedia",
+      "void_policy": "Se Wikimedia non pubblica la classifica del giorno entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "date": "2026-12-10",
+        "type": "wikipedia_top",
+        "article": "Michael_Caine",
+        "rank_max": 10,
+        "period_terms": [
+          "10 dicembre",
+          "10 dicembre 2026"
+        ],
+        "indicator_terms": [
+          "Michael Caine"
+        ]
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-09T23:00:00+00:00"
+    },
+    {
+      "id": "77c9b189-864d-4a88-af07-67338c4e0717",
+      "week_id": "2026-W50",
+      "text_it": "Il prezzo di Bitcoin alle 00:00 UTC del 11 dicembre 2026 sarà di almeno 40.000 euro secondo CoinGecko?",
+      "text_en": "Will the price of Bitcoin at 00:00 UTC on December 11, 2026 be at least 40.000 euro according to CoinGecko?",
+      "category": "economia",
+      "scope": "italia",
+      "deadline": "2026-12-11T22:59:00+00:00",
+      "event_date": "2026-12-11",
+      "resolve_after": "2026-12-11T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se il prezzo di Bitcoin in euro alle 00:00 UTC del 11 dicembre 2026, come riportato dai dati storici giornalieri di CoinGecko (endpoint coins/bitcoin/history, campo market_data.current_price.eur), è pari o superiore a 40.000 euro. L'esito è NO se è inferiore.",
+      "expected_source": "CoinGecko (coingecko.com): prezzo storico giornaliero di Bitcoin in euro",
+      "void_policy": "Se CoinGecko non fornisce il prezzo di quel giorno entro 7 giorni dalla data, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "date": "2026-12-11",
+        "type": "coingecko_btc",
+        "threshold": 40000,
+        "period_terms": [
+          "11 dicembre",
+          "11 dicembre 2026"
+        ],
+        "indicator_terms": [
+          "Bitcoin",
+          "BTC"
+        ]
+      },
+      "status": "open",
+      "created_at": "2026-12-07T07:01:01.735238+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-09T23:00:00+00:00"
+    }
+  ],
+  "contexts": [
+    {
+      "question_id": "24c015e9-70f3-4cdc-a4b7-80b2a1259a1f",
+      "query_used": "open-meteo:climatology:Verona",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Osservazioni recenti a Verona (analisi Open-Meteo, ultimi 7 giorni)",
+          "source": "Open-Meteo (dati osservati/analisi)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. 30 novembre: max 8,7 °C, pioggia 0,0 mm · 1 dicembre: max 7,4 °C, pioggia 0,0 mm · 2 dicembre: max 7,2 °C, pioggia 0,0 mm · 3 dicembre: max 7,4 °C, pioggia 0,0 mm · 4 dicembre: max 7,0 °C, pioggia 0,0 mm · 5 dicembre: max 11,3 °C, pioggia 0,0 mm · 6 dicembre: max 10,5 °C, pioggia 0,0 mm"
+        },
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Climatologia di Verona per il 10 dicembre (2016-2025, giorni vicini +-3)",
+          "source": "Open-Meteo (archivio storico)",
+          "snippet": "Temperatura massima: media 8,3 °C, mediana 8,4 °C, 25° percentile 6,8 °C, 75° percentile 9,6 °C. Frequenza di giorni con pioggia almeno 1 mm: 30%."
+        }
+      ],
+      "n_items": 2,
+      "collected_at": "2026-12-07T07:01:02.132+00:00",
+      "hash": "028dcfc580cc387e522257445c1c82898bdbc5f07ae4ff9eddc78e3f3341b8bb",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "53b90597-bf6d-4c34-9927-0e98c55c5111",
+      "query_used": "open-meteo:climatology:Milano",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Osservazioni recenti a Milano (analisi Open-Meteo, ultimi 7 giorni)",
+          "source": "Open-Meteo (dati osservati/analisi)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. 30 novembre: max 8,6 °C, pioggia 0,0 mm · 1 dicembre: max 6,9 °C, pioggia 0,0 mm · 2 dicembre: max 6,8 °C, pioggia 0,0 mm · 3 dicembre: max 6,4 °C, pioggia 0,0 mm · 4 dicembre: max 6,9 °C, pioggia 0,0 mm · 5 dicembre: max 8,9 °C, pioggia 0,0 mm · 6 dicembre: max 8,7 °C, pioggia 0,0 mm"
+        },
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Climatologia di Milano per il 13 dicembre (2016-2025, giorni vicini +-3)",
+          "source": "Open-Meteo (archivio storico)",
+          "snippet": "Temperatura massima: media 7,2 °C, mediana 7,1 °C, 25° percentile 5,7 °C, 75° percentile 8,8 °C. Frequenza di giorni con pioggia almeno 1 mm: 26%."
+        }
+      ],
+      "n_items": 2,
+      "collected_at": "2026-12-07T07:01:02.894+00:00",
+      "hash": "1b137a6d22789e7025d0d22ed51ed2b263ef765760a7ee8e733db075d0d36120",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "b2f422c5-0bd8-4c0b-99a3-01937ebddaf3",
+      "query_used": "open-meteo:climatology:Roma",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Osservazioni recenti a Roma (analisi Open-Meteo, ultimi 7 giorni)",
+          "source": "Open-Meteo (dati osservati/analisi)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. 30 novembre: max 11,9 °C, pioggia 0,2 mm · 1 dicembre: max 12,5 °C, pioggia 0,0 mm · 2 dicembre: max 12,1 °C, pioggia 0,0 mm · 3 dicembre: max 12,1 °C, pioggia 0,0 mm · 4 dicembre: max 10,9 °C, pioggia 0,0 mm · 5 dicembre: max 11,6 °C, pioggia 0,0 mm · 6 dicembre: max 12,7 °C, pioggia 0,0 mm"
+        },
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Climatologia di Roma per il 12 dicembre (2016-2025, giorni vicini +-3)",
+          "source": "Open-Meteo (archivio storico)",
+          "snippet": "Temperatura massima: media 13,5 °C, mediana 13,3 °C, 25° percentile 12,4 °C, 75° percentile 14,7 °C. Frequenza di giorni con pioggia almeno 1 mm: 44%."
+        }
+      ],
+      "n_items": 2,
+      "collected_at": "2026-12-07T07:01:03.46+00:00",
+      "hash": "4a8ff6da632f7c2bb52fdf2e4b38b8b5778083df978b94d727a92fea9f73bc81",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "95998715-043e-4e8e-807e-bff44e6787b9",
+      "query_used": "open-meteo:climatology:Palermo",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Osservazioni recenti a Palermo (analisi Open-Meteo, ultimi 7 giorni)",
+          "source": "Open-Meteo (dati osservati/analisi)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. 30 novembre: max 16,4 °C, pioggia 0,0 mm · 1 dicembre: max 15,0 °C, pioggia 0,2 mm · 2 dicembre: max 15,1 °C, pioggia 0,5 mm · 3 dicembre: max 15,6 °C, pioggia 0,0 mm · 4 dicembre: max 16,1 °C, pioggia 0,0 mm · 5 dicembre: max 16,1 °C, pioggia 0,0 mm · 6 dicembre: max 16,7 °C, pioggia 0,2 mm"
+        },
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Climatologia di Palermo per il 13 dicembre (2016-2025, giorni vicini +-3)",
+          "source": "Open-Meteo (archivio storico)",
+          "snippet": "Temperatura massima: media 16,6 °C, mediana 16,3 °C, 25° percentile 14,7 °C, 75° percentile 17,7 °C. Frequenza di giorni con pioggia almeno 1 mm: 47%."
+        }
+      ],
+      "n_items": 2,
+      "collected_at": "2026-12-07T07:01:04.209+00:00",
+      "hash": "9badee76155620f1b454c1a58b0fff28e3158a044a8c06a77f7203d380a97b85",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "b3fb1944-04ff-4f1f-9f75-d1c89eb87378",
+      "query_used": "open-meteo:climatology:Napoli",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Osservazioni recenti a Napoli (analisi Open-Meteo, ultimi 7 giorni)",
+          "source": "Open-Meteo (dati osservati/analisi)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. 30 novembre: max 14,1 °C, pioggia 0,0 mm · 1 dicembre: max 13,0 °C, pioggia 0,0 mm · 2 dicembre: max 12,8 °C, pioggia 0,0 mm · 3 dicembre: max 13,8 °C, pioggia 0,0 mm · 4 dicembre: max 14,4 °C, pioggia 0,0 mm · 5 dicembre: max 15,0 °C, pioggia 0,0 mm · 6 dicembre: max 13,6 °C, pioggia 0,0 mm"
+        },
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Climatologia di Napoli per il 10 dicembre (2016-2025, giorni vicini +-3)",
+          "source": "Open-Meteo (archivio storico)",
+          "snippet": "Temperatura massima: media 14,3 °C, mediana 14,1 °C, 25° percentile 13,4 °C, 75° percentile 15,4 °C. Frequenza di giorni con pioggia almeno 1 mm: 47%."
+        }
+      ],
+      "n_items": 2,
+      "collected_at": "2026-12-07T07:01:04.989+00:00",
+      "hash": "6010100809ce67b02411e3987035cd9e0b2e3306b7bc43f35f3993ebcd8c5643",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "c97e3658-d28e-4d4b-a7d5-6af0e939c309",
+      "query_used": "open-meteo:climatology:Torino",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Osservazioni recenti a Torino (analisi Open-Meteo, ultimi 7 giorni)",
+          "source": "Open-Meteo (dati osservati/analisi)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. 30 novembre: max 9,1 °C, pioggia 0,0 mm · 1 dicembre: max 7,4 °C, pioggia 0,0 mm · 2 dicembre: max 7,8 °C, pioggia 0,0 mm · 3 dicembre: max 8,8 °C, pioggia 0,0 mm · 4 dicembre: max 10,1 °C, pioggia 0,0 mm · 5 dicembre: max 9,6 °C, pioggia 0,0 mm · 6 dicembre: max 9,5 °C, pioggia 0,0 mm"
+        },
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Climatologia di Torino per il 12 dicembre (2016-2025, giorni vicini +-3)",
+          "source": "Open-Meteo (archivio storico)",
+          "snippet": "Temperatura massima: media 7,1 °C, mediana 7,6 °C, 25° percentile 4,8 °C, 75° percentile 8,9 °C. Frequenza di giorni con pioggia almeno 1 mm: 19%."
+        }
+      ],
+      "n_items": 2,
+      "collected_at": "2026-12-07T07:01:05.353+00:00",
+      "hash": "e38fa535acb4773f766f81dc9b9a723877dae9e032817f3dec7c505cb33de3d2",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "fd2b9555-6de5-49a5-8497-233253543ea9",
+      "query_used": "open-meteo:climatology:Napoli",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Osservazioni recenti a Napoli (analisi Open-Meteo, ultimi 7 giorni)",
+          "source": "Open-Meteo (dati osservati/analisi)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. 30 novembre: max 14,1 °C, pioggia 0,0 mm · 1 dicembre: max 13,0 °C, pioggia 0,0 mm · 2 dicembre: max 12,8 °C, pioggia 0,0 mm · 3 dicembre: max 13,8 °C, pioggia 0,0 mm · 4 dicembre: max 14,4 °C, pioggia 0,0 mm · 5 dicembre: max 15,0 °C, pioggia 0,0 mm · 6 dicembre: max 13,6 °C, pioggia 0,0 mm"
+        },
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Climatologia di Napoli per il 11 dicembre (2016-2025, giorni vicini +-3)",
+          "source": "Open-Meteo (archivio storico)",
+          "snippet": "Temperatura massima: media 14,4 °C, mediana 14,1 °C, 25° percentile 13,5 °C, 75° percentile 15,4 °C. Frequenza di giorni con pioggia almeno 1 mm: 49%."
+        }
+      ],
+      "n_items": 2,
+      "collected_at": "2026-12-07T07:01:06.125+00:00",
+      "hash": "626101e03e1b4c308ff27d53f4ed99e9c9db7f12a9a6b56283d8091ecebdd70c",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "54a2ee8d-c184-4d20-842a-e8bb34b2e155",
+      "query_used": "open-meteo:climatology:Roma",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Osservazioni recenti a Roma (analisi Open-Meteo, ultimi 7 giorni)",
+          "source": "Open-Meteo (dati osservati/analisi)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. 30 novembre: max 11,9 °C, pioggia 0,2 mm · 1 dicembre: max 12,5 °C, pioggia 0,0 mm · 2 dicembre: max 12,1 °C, pioggia 0,0 mm · 3 dicembre: max 12,1 °C, pioggia 0,0 mm · 4 dicembre: max 10,9 °C, pioggia 0,0 mm · 5 dicembre: max 11,6 °C, pioggia 0,0 mm · 6 dicembre: max 12,7 °C, pioggia 0,0 mm"
+        },
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Climatologia di Roma per il 11 dicembre (2016-2025, giorni vicini +-3)",
+          "source": "Open-Meteo (archivio storico)",
+          "snippet": "Temperatura massima: media 13,5 °C, mediana 13,1 °C, 25° percentile 12,3 °C, 75° percentile 14,6 °C. Frequenza di giorni con pioggia almeno 1 mm: 49%."
+        }
+      ],
+      "n_items": 2,
+      "collected_at": "2026-12-07T07:01:06.66+00:00",
+      "hash": "8a9bb3ed938c1f09fc78cd3981df4f43a620cc3795ce6c9af755a415735318ab",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "36582f71-3a7e-4a18-adfa-8aae5ffc1b3d",
+      "query_used": "open-meteo:climatology:Palermo",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Osservazioni recenti a Palermo (analisi Open-Meteo, ultimi 7 giorni)",
+          "source": "Open-Meteo (dati osservati/analisi)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. 30 novembre: max 16,4 °C, pioggia 0,0 mm · 1 dicembre: max 15,0 °C, pioggia 0,2 mm · 2 dicembre: max 15,1 °C, pioggia 0,5 mm · 3 dicembre: max 15,6 °C, pioggia 0,0 mm · 4 dicembre: max 16,1 °C, pioggia 0,0 mm · 5 dicembre: max 16,1 °C, pioggia 0,0 mm · 6 dicembre: max 16,7 °C, pioggia 0,2 mm"
+        },
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Climatologia di Palermo per il 13 dicembre (2016-2025, giorni vicini +-3)",
+          "source": "Open-Meteo (archivio storico)",
+          "snippet": "Temperatura massima: media 16,6 °C, mediana 16,3 °C, 25° percentile 14,7 °C, 75° percentile 17,7 °C. Frequenza di giorni con pioggia almeno 1 mm: 47%."
+        }
+      ],
+      "n_items": 2,
+      "collected_at": "2026-12-07T07:01:07.014+00:00",
+      "hash": "3749d29bac0a18d3aa404f5525f8f216e2a2dc1bb80fae9a9b7919402072f301",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "d1bf23c7-76c6-4439-89d0-1ae60d9ea576",
+      "query_used": "football-data:standings:SA",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Classifica Serie A (football-data.org): Udinese e Frosinone",
+          "source": "football-data.org (classifica)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. Udinese: 18° posto, 9 punti in 14 partite (2 vittorie, 3 pareggi, 9 sconfitte, gol 14-30). Frosinone: 6° posto, 24 punti in 14 partite (7 vittorie, 3 pareggi, 4 sconfitte, gol 32-24). Partita in casa di Udinese."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:07.564+00:00",
+      "hash": "2fa81c2ec61c543b18be1b08392cd7160c60bbe7d4ec3a8daea57b6e3ffd9636",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "31734b47-2fb5-41f8-b334-1519145aa993",
+      "query_used": "football-data:standings:SA",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Classifica Serie A (football-data.org): Cagliari e Venezia FC",
+          "source": "football-data.org (classifica)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. Cagliari: 12° posto, 16 punti in 13 partite (5 vittorie, 1 pareggi, 7 sconfitte, gol 10-18). Venezia FC: 20° posto, 7 punti in 13 partite (2 vittorie, 1 pareggi, 10 sconfitte, gol 8-25). Partita in casa di Cagliari."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:07.988+00:00",
+      "hash": "e4317d19752a83c9da3df7adc72ca5aba7a1cdae643a63b3b2f192a9e063c33f",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "139af8d9-8124-4a07-aaa9-3d00786b5f77",
+      "query_used": "football-data:standings:SA",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Classifica Serie A (football-data.org): Lazio e Roma",
+          "source": "football-data.org (classifica)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. Lazio: 1° posto, 36 punti in 14 partite (11 vittorie, 3 pareggi, 0 sconfitte, gol 32-12). Roma: 2° posto, 33 punti in 14 partite (10 vittorie, 3 pareggi, 1 sconfitte, gol 40-12). Partita in casa di Lazio."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:08.897+00:00",
+      "hash": "09f795194eec06562430603b2c65aed6d320c2736063577e2e3e9e22eb341cee",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "899de83c-7772-4034-8446-b6a1cb1b776c",
+      "query_used": "crimewatch:baseline:ordine_pubblico:citta",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "CrimeWatch: conteggi settimanali \"ordine_pubblico\" (comune di Verona)",
+          "source": "CrimeWatch (aggregazione da fonti pubbliche)",
+          "snippet": "Dati letti il 07/12/26, 08:00. Ultime 8 settimane complete (da 2026-10-05): 0, 18, 5, 2, 0, 4, 4, 1. Mediana 3, minimo 0, massimo 18. Ritardo di registrazione mediano ~2,6 giorni."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:10.559+00:00",
+      "hash": "c147e366c51cde59fe93585b85a8625d1ca099c7f75635d7eede1c72d2fa084a",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "c73c7d85-18d2-4aad-8845-d13cd904c292",
+      "query_used": "ingv:quake:4",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Terremoti di magnitudo 4,0 o più in Italia, storico settimanale (INGV)",
+          "source": "INGV (catalogo eventi sismici)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. Area: latitudine 35-48, longitudine 6-19. Eventi di magnitudo 4,0 o più nelle ultime 8 settimane (dalla più lontana): 0, 7, 0, 0, 1, 1, 0, 0. Nelle ultime 52 settimane almeno un evento nel 42% delle settimane."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:11.701+00:00",
+      "hash": "bdbdd824c9981a00660001fd9f48f8af1b0a82d586c893bf1268653519681be4",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "70719eef-da89-4c1d-94f5-cbf5da4b5f1d",
+      "query_used": "football-data:standings:SA",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Classifica Serie A (football-data.org): Lecce e Sassuolo",
+          "source": "football-data.org (classifica)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. Lecce: 15° posto, 13 punti in 14 partite (4 vittorie, 1 pareggi, 9 sconfitte, gol 14-27). Sassuolo: 17° posto, 9 punti in 13 partite (2 vittorie, 3 pareggi, 8 sconfitte, gol 16-31). Partita in casa di Lecce."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:08.429+00:00",
+      "hash": "b60a280064f01267bd5dee30d1d7688a0e3e0dbafffa5610cb029f2a19c69b83",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "142efa6a-2161-4559-9ee6-73b12cfc4011",
+      "query_used": "football-data:standings:SA",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Classifica Serie A (football-data.org): Como 1907 e Bologna",
+          "source": "football-data.org (classifica)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. Como 1907: 5° posto, 29 punti in 14 partite (9 vittorie, 2 pareggi, 3 sconfitte, gol 23-12). Bologna: 8° posto, 22 punti in 14 partite (6 vittorie, 4 pareggi, 4 sconfitte, gol 18-15). Partita in casa di Como 1907."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:08.661+00:00",
+      "hash": "c4a9b8441cdeb898ff4450eaca42960ae0ad701bfb709071c41826053779d93d",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "4e6ee00b-fe04-4ce2-86eb-ebfb81ead31e",
+      "query_used": "football-data:standings:SA",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Classifica Serie A (football-data.org): Inter e Torino",
+          "source": "football-data.org (classifica)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. Inter: 3° posto, 33 punti in 14 partite (10 vittorie, 3 pareggi, 1 sconfitte, gol 40-21). Torino: 13° posto, 15 punti in 14 partite (4 vittorie, 3 pareggi, 7 sconfitte, gol 18-22). Partita in casa di Inter."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:09.127+00:00",
+      "hash": "59afeab05ec3e90052ab0f36a753a652ee185a1e8fab1ef2860724d657de317f",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "c8aa8f9d-e96b-4ce1-9eea-1f92f7932ee4",
+      "query_used": "crimewatch:baseline:furto:tutte",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "CrimeWatch: conteggi settimanali \"furto\" (provincia)",
+          "source": "CrimeWatch (aggregazione da fonti pubbliche)",
+          "snippet": "Dati letti il 07/12/26, 08:00. Ultime 8 settimane complete (da 2026-10-05): 7, 13, 6, 5, 4, 10, 12, 6. Mediana 6.5, minimo 4, massimo 13. Ritardo di registrazione mediano ~2,6 giorni."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:09.356+00:00",
+      "hash": "89520228dcb2bf644585366f2ea652d605a7160574713562e2dae0b1063d1081",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "2948b8fe-9188-43f2-910b-68ecd2337793",
+      "query_used": "crimewatch:baseline:ordine_pubblico:tutte",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "CrimeWatch: conteggi settimanali \"ordine_pubblico\" (provincia)",
+          "source": "CrimeWatch (aggregazione da fonti pubbliche)",
+          "snippet": "Dati letti il 07/12/26, 08:00. Ultime 8 settimane complete (da 2026-10-05): 2, 19, 13, 5, 4, 5, 4, 3. Mediana 4.5, minimo 2, massimo 19. Ritardo di registrazione mediano ~2,6 giorni."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:10.081+00:00",
+      "hash": "14bd9c69fbabb5aeae75265c3b159e799bca2b05c7e7d87c9c05e3190eedf358",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "585e119c-2a2f-4ef5-b5c2-ea51f0c3fae9",
+      "query_used": "mimit:fuel:gasolio",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Prezzo medio nazionale di gasolio self (MIMIT)",
+          "source": "MIMIT (open data prezzi carburanti)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. Ultimo file disponibile, con etichetta «Estrazione del 5 dicembre 2026»: media self di gasolio 2,175 €/litro su 20240 impianti (prezzi fuori da 0,5-4 €/litro esclusi). La domanda riguarda il file con etichetta 11 dicembre 2026."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:11.451+00:00",
+      "hash": "c62bb5bb858d2ab1e034ebbecf2204ece57ead34a9776b13b542f4b82cf64901",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "3b20b8b9-ee50-4d40-82c6-a84eae557ad8",
+      "query_used": "wikimedia:top:Michael_Caine",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Posizione di «Michael Caine» nella classifica giornaliera di it.wikipedia, ultimi 7 giorni",
+          "source": "Wikimedia (API delle visite alle pagine)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. Posizione (dopo aver escluso Pagina principale e spazi dei nomi) e visite, dal giorno più lontano: 30 novembre: fuori dalle prime 100 · 1 dicembre: 1° (159853 visite) · 2 dicembre: 1° (87666 visite) · 3 dicembre: 2° (20229 visite) · 4 dicembre: 3° (16864 visite) · 5 dicembre: 12° (8881 visite) · 6 dicembre: 45° (5461 visite)."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:12.647+00:00",
+      "hash": "910ef6d390e238053f60cf14c584d88fb8419c8bb0fdd40655fae615a4cc6500",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "cd229c5b-8fd0-4590-b6de-eb3d79f5a125",
+      "query_used": "crimewatch:baseline:spaccio:tutte",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "CrimeWatch: conteggi settimanali \"spaccio\" (provincia)",
+          "source": "CrimeWatch (aggregazione da fonti pubbliche)",
+          "snippet": "Dati letti il 07/12/26, 08:00. Ultime 8 settimane complete (da 2026-10-05): 5, 14, 14, 2, 2, 8, 8, 4. Mediana 6.5, minimo 2, massimo 14. Ritardo di registrazione mediano ~2,6 giorni."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:09.612+00:00",
+      "hash": "06b9558e2304329b374d8595febb1272a5cc64ed7964aedf9efac028ef837992",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "f699c89d-2af9-4267-8137-073e421561a6",
+      "query_used": "crimewatch:baseline:spaccio:citta",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "CrimeWatch: conteggi settimanali \"spaccio\" (comune di Verona)",
+          "source": "CrimeWatch (aggregazione da fonti pubbliche)",
+          "snippet": "Dati letti il 07/12/26, 08:00. Ultime 8 settimane complete (da 2026-10-05): 2, 4, 9, 1, 2, 4, 4, 2. Mediana 3, minimo 1, massimo 9. Ritardo di registrazione mediano ~2,6 giorni."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:10.328+00:00",
+      "hash": "7faf7285708015bb1b63c21eb35e9f255acb85e7dfab887a35f5c8b664b6ebd8",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "1b849d1f-a5ec-4662-9e39-ad32d24795a6",
+      "query_used": "crimewatch:baseline:aggressione:tutte",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "CrimeWatch: conteggi settimanali \"aggressione\" (provincia)",
+          "source": "CrimeWatch (aggregazione da fonti pubbliche)",
+          "snippet": "Dati letti il 07/12/26, 08:00. Ultime 8 settimane complete (da 2026-10-05): 15, 11, 9, 4, 10, 6, 9, 3. Mediana 9, minimo 3, massimo 15. Ritardo di registrazione mediano ~2,6 giorni."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:10.791+00:00",
+      "hash": "322fa171f07c70925c0507cf0adb18b0908ee627f026f807b17294b5f6d2f337",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "d2afc83c-f1d0-407d-8623-6fc4bcc0f34e",
+      "query_used": "mimit:fuel:benzina",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Prezzo medio nazionale di benzina self (MIMIT)",
+          "source": "MIMIT (open data prezzi carburanti)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. Ultimo file disponibile, con etichetta «Estrazione del 5 dicembre 2026»: media self di benzina 1,899 €/litro su 20267 impianti (prezzi fuori da 0,5-4 €/litro esclusi). La domanda riguarda il file con etichetta 11 dicembre 2026."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:11.218+00:00",
+      "hash": "c1795fe14c4a3dd9a440cb9a729f9d65f993624c275e5f77355ffd10aac2e5dc",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "a0e19873-4c53-4a58-b5d2-a57903ce5677",
+      "query_used": "open-meteo:air-quality:Milano",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "PM10 medio giornaliero a Milano (modello CAMS, ultimi giorni)",
+          "source": "Open-Meteo, qualità dell'aria (CAMS Europe)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. Ultimi 7 giorni completi: 30 novembre: 49,2 µg/m³ · 1 dicembre: 47,1 µg/m³ · 2 dicembre: 92,1 µg/m³ · 3 dicembre: 87,6 µg/m³ · 4 dicembre: 102,7 µg/m³ · 5 dicembre: 129,2 µg/m³ · 6 dicembre: 112,7 µg/m³. Ultimi 45 giorni: mediana 40,4, minimo 16,4, massimo 129,2 µg/m³. È una stima di modello, non la misura di una centralina."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:12.143+00:00",
+      "hash": "c3f413807b407fef885ef1cc33f03f74da956b1b39c8ea1d4b899587eccec895",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "e83707dd-46c5-4ec1-866c-39c9a4faee8c",
+      "query_used": "open-meteo:air-quality:Verona",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "PM10 medio giornaliero a Verona (modello CAMS, ultimi giorni)",
+          "source": "Open-Meteo, qualità dell'aria (CAMS Europe)",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. Ultimi 7 giorni completi: 30 novembre: 51,1 µg/m³ · 1 dicembre: 73,8 µg/m³ · 2 dicembre: 84,1 µg/m³ · 3 dicembre: 100,8 µg/m³ · 4 dicembre: 101,2 µg/m³ · 5 dicembre: 79,9 µg/m³ · 6 dicembre: 71,3 µg/m³. Ultimi 45 giorni: mediana 28,0, minimo 7,9, massimo 101,2 µg/m³. È una stima di modello, non la misura di una centralina."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:12.371+00:00",
+      "hash": "8fa5d46b7cd4421c72f776280b8b75fd3451c77b9b147012944515dbd011ef52",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "77c9b189-864d-4a88-af07-67338c4e0717",
+      "query_used": "coingecko:bitcoin:eur",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Prezzo di Bitcoin in euro, ultimi giorni (CoinGecko)",
+          "source": "CoinGecko",
+          "snippet": "Dati ottenuti il 07/12/26, 08:00. Prezzo giornaliero alle 00:00 UTC, ultimi 10 giorni (euro): 27 novembre: 55.161 · 28 novembre: 54.705 · 29 novembre: 54.202 · 30 novembre: 54.847 · 1 dicembre: 54.720 · 2 dicembre: 54.922 · 3 dicembre: 54.309 · 4 dicembre: 48.911 · 5 dicembre: 41.886 · 6 dicembre: 39.751. Minimo e massimo del periodo: 39.751 e 56.132."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-07T07:01:13.095+00:00",
+      "hash": "c4d11899315cee672b8b710d8852c3a0c033c29bfadb1f529719e7e9636674bb",
+      "error": null,
+      "schema_version": "c3"
+    }
+  ],
+  "failures": [
+    {
+      "id": "41f7a30f-4346-4242-9d64-86be5149931c",
+      "question_id": "3b20b8b9-ee50-4d40-82c6-a84eae557ad8",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:26.571107+00:00",
+      "requested_at": "2026-12-07T07:30:26.345+00:00"
+    },
+    {
+      "id": "4e63cdf1-a374-43c2-984f-9d00739c6a98",
+      "question_id": "54a2ee8d-c184-4d20-842a-e8bb34b2e155",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:26.578966+00:00",
+      "requested_at": "2026-12-07T07:30:26.345+00:00"
+    },
+    {
+      "id": "5e784f3f-e790-48fd-a459-9de603155fb0",
+      "question_id": "a0e19873-4c53-4a58-b5d2-a57903ce5677",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:26.761957+00:00",
+      "requested_at": "2026-12-07T07:30:26.345+00:00"
+    },
+    {
+      "id": "04cc727c-d2b2-4728-93fd-ad61b93a27d8",
+      "question_id": "24c015e9-70f3-4cdc-a4b7-80b2a1259a1f",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:26.76529+00:00",
+      "requested_at": "2026-12-07T07:30:26.345+00:00"
+    },
+    {
+      "id": "26f0f829-151c-4306-9120-b6838bf9362d",
+      "question_id": "fd2b9555-6de5-49a5-8497-233253543ea9",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:26.781252+00:00",
+      "requested_at": "2026-12-07T07:30:26.345+00:00"
+    },
+    {
+      "id": "981e7839-11ff-4988-ac20-c8a70a708a4f",
+      "question_id": "b3fb1944-04ff-4f1f-9f75-d1c89eb87378",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:26.967495+00:00",
+      "requested_at": "2026-12-07T07:30:26.345+00:00"
+    },
+    {
+      "id": "795012d0-6fa7-4b3f-b0b0-ee32b3db0124",
+      "question_id": "d2afc83c-f1d0-407d-8623-6fc4bcc0f34e",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.041732+00:00",
+      "requested_at": "2026-12-07T07:30:26.647+00:00"
+    },
+    {
+      "id": "e27f5f6e-3023-426c-9f3c-ec0f5c23c491",
+      "question_id": "585e119c-2a2f-4ef5-b5c2-ea51f0c3fae9",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.041748+00:00",
+      "requested_at": "2026-12-07T07:30:26.834+00:00"
+    },
+    {
+      "id": "e518a617-fee1-4c28-8356-adbf2b65a638",
+      "question_id": "d1bf23c7-76c6-4439-89d0-1ae60d9ea576",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.063233+00:00",
+      "requested_at": "2026-12-07T07:30:26.645+00:00"
+    },
+    {
+      "id": "30440c6a-8683-417f-8ed4-1655d767a332",
+      "question_id": "e83707dd-46c5-4ec1-866c-39c9a4faee8c",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.256273+00:00",
+      "requested_at": "2026-12-07T07:30:26.844+00:00"
+    },
+    {
+      "id": "c8b2933a-3593-4a7c-9875-26d5e0558625",
+      "question_id": "142efa6a-2161-4559-9ee6-73b12cfc4011",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.317565+00:00",
+      "requested_at": "2026-12-07T07:30:27.113+00:00"
+    },
+    {
+      "id": "0efabacc-de3d-4d00-8e24-7e8c42afeda8",
+      "question_id": "c97e3658-d28e-4d4b-a7d5-6af0e939c309",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.339768+00:00",
+      "requested_at": "2026-12-07T07:30:27.139+00:00"
+    },
+    {
+      "id": "bd3812b2-af27-49e5-bd05-63cde3b25760",
+      "question_id": "70719eef-da89-4c1d-94f5-cbf5da4b5f1d",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.468367+00:00",
+      "requested_at": "2026-12-07T07:30:27.055+00:00"
+    },
+    {
+      "id": "7531203a-004a-4de0-9156-820625466688",
+      "question_id": "77c9b189-864d-4a88-af07-67338c4e0717",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.469044+00:00",
+      "requested_at": "2026-12-07T07:30:26.848+00:00"
+    },
+    {
+      "id": "3dfd5c24-e873-4017-8ec6-5b9a69e0765c",
+      "question_id": "b2f422c5-0bd8-4c0b-99a3-01937ebddaf3",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.520476+00:00",
+      "requested_at": "2026-12-07T07:30:27.121+00:00"
+    },
+    {
+      "id": "a2a129ec-713d-4763-8417-6c5271e8673a",
+      "question_id": "31734b47-2fb5-41f8-b334-1519145aa993",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.540279+00:00",
+      "requested_at": "2026-12-07T07:30:27.334+00:00"
+    },
+    {
+      "id": "b38fc1e8-a17b-4833-9d6f-5df4482080b4",
+      "question_id": "c8aa8f9d-e96b-4ce1-9eea-1f92f7932ee4",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.789571+00:00",
+      "requested_at": "2026-12-07T07:30:27.595+00:00"
+    },
+    {
+      "id": "9ff639f4-48ed-4786-ac8d-9d666cd9e536",
+      "question_id": "53b90597-bf6d-4c34-9927-0e98c55c5111",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.805466+00:00",
+      "requested_at": "2026-12-07T07:30:27.399+00:00"
+    },
+    {
+      "id": "0e132a1a-8ee5-408c-9fa7-f8c1d81b4dbc",
+      "question_id": "95998715-043e-4e8e-807e-bff44e6787b9",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.83815+00:00",
+      "requested_at": "2026-12-07T07:30:27.42+00:00"
+    },
+    {
+      "id": "e097748e-273f-461b-8899-07152534acf2",
+      "question_id": "139af8d9-8124-4a07-aaa9-3d00786b5f77",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.950754+00:00",
+      "requested_at": "2026-12-07T07:30:27.526+00:00"
+    },
+    {
+      "id": "ddb8fcd2-bd86-47da-96d2-1ee4a2facf46",
+      "question_id": "36582f71-3a7e-4a18-adfa-8aae5ffc1b3d",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.968998+00:00",
+      "requested_at": "2026-12-07T07:30:27.524+00:00"
+    },
+    {
+      "id": "6e13221d-0e3e-48a9-91c4-631a25ca3261",
+      "question_id": "4e6ee00b-fe04-4ce2-86eb-ebfb81ead31e",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:27.99344+00:00",
+      "requested_at": "2026-12-07T07:30:27.594+00:00"
+    },
+    {
+      "id": "846c26e2-d520-4a7f-b6b9-e6f26323f0b5",
+      "question_id": "2948b8fe-9188-43f2-910b-68ecd2337793",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.0735+00:00",
+      "requested_at": "2026-12-07T07:30:27.862+00:00"
+    },
+    {
+      "id": "70c31382-113d-4dfa-95cd-c7a7fa12c7d2",
+      "question_id": "f699c89d-2af9-4267-8137-073e421561a6",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.092088+00:00",
+      "requested_at": "2026-12-07T07:30:27.904+00:00"
+    },
+    {
+      "id": "68cc9e34-dad3-41fc-b451-d89cb6cef222",
+      "question_id": "1b849d1f-a5ec-4662-9e39-ad32d24795a6",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.250551+00:00",
+      "requested_at": "2026-12-07T07:30:28.025+00:00"
+    },
+    {
+      "id": "a3db9192-0ecd-492c-99a5-066eb694414e",
+      "question_id": "cd229c5b-8fd0-4590-b6de-eb3d79f5a125",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.264541+00:00",
+      "requested_at": "2026-12-07T07:30:27.861+00:00"
+    },
+    {
+      "id": "6c3864c0-78c6-43c7-b166-b714535b6537",
+      "question_id": "c73c7d85-18d2-4aad-8845-d13cd904c292",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.264798+00:00",
+      "requested_at": "2026-12-07T07:30:28.048+00:00"
+    },
+    {
+      "id": "9b69050d-e108-4c7a-a91d-1ca0b96f9dbc",
+      "question_id": "a0e19873-4c53-4a58-b5d2-a57903ce5677",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.389131+00:00",
+      "requested_at": "2026-12-07T07:30:28.305+00:00"
+    },
+    {
+      "id": "891d0476-b0c5-4f06-b3b5-da5caa55b3a8",
+      "question_id": "3b20b8b9-ee50-4d40-82c6-a84eae557ad8",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.409645+00:00",
+      "requested_at": "2026-12-07T07:30:28.319+00:00"
+    },
+    {
+      "id": "e03e3698-587e-4c38-9afb-774bdf12bddc",
+      "question_id": "24c015e9-70f3-4cdc-a4b7-80b2a1259a1f",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.409681+00:00",
+      "requested_at": "2026-12-07T07:30:28.129+00:00"
+    },
+    {
+      "id": "724a367a-0e0e-46e4-9380-3714e2eddffd",
+      "question_id": "fd2b9555-6de5-49a5-8497-233253543ea9",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.418309+00:00",
+      "requested_at": "2026-12-07T07:30:28.324+00:00"
+    },
+    {
+      "id": "3f3a0f1d-a6f9-441b-96ef-c8c53154e2d3",
+      "question_id": "b3fb1944-04ff-4f1f-9f75-d1c89eb87378",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.450063+00:00",
+      "requested_at": "2026-12-07T07:30:28.162+00:00"
+    },
+    {
+      "id": "2d2f9c93-ed4b-4f38-9599-5ae34191390e",
+      "question_id": "d1bf23c7-76c6-4439-89d0-1ae60d9ea576",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.54803+00:00",
+      "requested_at": "2026-12-07T07:30:28.464+00:00"
+    },
+    {
+      "id": "f8f65c18-bdd4-482e-9eaf-03a471b525d4",
+      "question_id": "d2afc83c-f1d0-407d-8623-6fc4bcc0f34e",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.566493+00:00",
+      "requested_at": "2026-12-07T07:30:28.465+00:00"
+    },
+    {
+      "id": "611b5950-a735-4142-9890-706a1546e28c",
+      "question_id": "585e119c-2a2f-4ef5-b5c2-ea51f0c3fae9",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.572838+00:00",
+      "requested_at": "2026-12-07T07:30:28.487+00:00"
+    },
+    {
+      "id": "9687ffe1-ef2a-4bc9-bca5-33531a1c56c4",
+      "question_id": "e83707dd-46c5-4ec1-866c-39c9a4faee8c",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.592495+00:00",
+      "requested_at": "2026-12-07T07:30:28.506+00:00"
+    },
+    {
+      "id": "a18231f9-2abe-4030-a1eb-6ca530f7eafe",
+      "question_id": "899de83c-7772-4034-8446-b6a1cb1b776c",
+      "model_id": "gemini",
+      "condition": "B",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.60416+00:00",
+      "requested_at": "2026-12-07T07:30:28.007+00:00"
+    },
+    {
+      "id": "b1805ab4-6e3b-4c9b-84af-f1932297fb11",
+      "question_id": "77c9b189-864d-4a88-af07-67338c4e0717",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.68624+00:00",
+      "requested_at": "2026-12-07T07:30:28.61+00:00"
+    },
+    {
+      "id": "18af97ae-99e6-4adf-b0fe-0cf9c1b6f8e5",
+      "question_id": "142efa6a-2161-4559-9ee6-73b12cfc4011",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.702672+00:00",
+      "requested_at": "2026-12-07T07:30:28.628+00:00"
+    },
+    {
+      "id": "b32e1e16-338c-42e7-9770-41f62a4cec84",
+      "question_id": "54a2ee8d-c184-4d20-842a-e8bb34b2e155",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.712291+00:00",
+      "requested_at": "2026-12-07T07:30:28.443+00:00"
+    },
+    {
+      "id": "da8a3f75-e2ba-40ce-a9b8-a7fc69c9445a",
+      "question_id": "c97e3658-d28e-4d4b-a7d5-6af0e939c309",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.754661+00:00",
+      "requested_at": "2026-12-07T07:30:28.662+00:00"
+    },
+    {
+      "id": "1ed3bc20-3a23-4502-86ce-2b81e09e313c",
+      "question_id": "31734b47-2fb5-41f8-b334-1519145aa993",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.821951+00:00",
+      "requested_at": "2026-12-07T07:30:28.742+00:00"
+    },
+    {
+      "id": "afdb4551-8d74-4d27-a7e0-28e01aadc6c0",
+      "question_id": "53b90597-bf6d-4c34-9927-0e98c55c5111",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.842541+00:00",
+      "requested_at": "2026-12-07T07:30:28.759+00:00"
+    },
+    {
+      "id": "7ddb8b91-93ca-40d3-808c-3e017db0de4c",
+      "question_id": "95998715-043e-4e8e-807e-bff44e6787b9",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.882495+00:00",
+      "requested_at": "2026-12-07T07:30:28.766+00:00"
+    },
+    {
+      "id": "1761fb75-903f-4f6e-9534-216ada83c499",
+      "question_id": "70719eef-da89-4c1d-94f5-cbf5da4b5f1d",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.89726+00:00",
+      "requested_at": "2026-12-07T07:30:28.619+00:00"
+    },
+    {
+      "id": "d82ce794-eee7-4cbc-aee3-0d737ee87aa0",
+      "question_id": "36582f71-3a7e-4a18-adfa-8aae5ffc1b3d",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.903485+00:00",
+      "requested_at": "2026-12-07T07:30:28.812+00:00"
+    },
+    {
+      "id": "58a9c8a6-2428-47bf-8461-f6bca70d40a7",
+      "question_id": "b2f422c5-0bd8-4c0b-99a3-01937ebddaf3",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.927228+00:00",
+      "requested_at": "2026-12-07T07:30:28.648+00:00"
+    },
+    {
+      "id": "5de87f08-66b4-4c8b-a645-506fb3394ea9",
+      "question_id": "4e6ee00b-fe04-4ce2-86eb-ebfb81ead31e",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:28.994675+00:00",
+      "requested_at": "2026-12-07T07:30:28.898+00:00"
+    },
+    {
+      "id": "dd9d04ca-0c13-4ae4-bfd9-3fdfec9c153e",
+      "question_id": "139af8d9-8124-4a07-aaa9-3d00786b5f77",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:29.032851+00:00",
+      "requested_at": "2026-12-07T07:30:28.878+00:00"
+    },
+    {
+      "id": "44bc7e87-2aa8-457e-846b-c7e1c2f22a0b",
+      "question_id": "cd229c5b-8fd0-4590-b6de-eb3d79f5a125",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:29.034489+00:00",
+      "requested_at": "2026-12-07T07:30:28.954+00:00"
+    },
+    {
+      "id": "3f58b9a0-6dff-46b3-9c33-61311cc77d47",
+      "question_id": "f699c89d-2af9-4267-8137-073e421561a6",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:29.063533+00:00",
+      "requested_at": "2026-12-07T07:30:28.979+00:00"
+    },
+    {
+      "id": "b5fd4bf6-d330-4cda-b93c-94275c232db3",
+      "question_id": "2948b8fe-9188-43f2-910b-68ecd2337793",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:29.085032+00:00",
+      "requested_at": "2026-12-07T07:30:28.961+00:00"
+    },
+    {
+      "id": "f0035d2e-6e0e-4b0c-a330-de0b4f38023d",
+      "question_id": "899de83c-7772-4034-8446-b6a1cb1b776c",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:29.128608+00:00",
+      "requested_at": "2026-12-07T07:30:29.048+00:00"
+    },
+    {
+      "id": "23ad3273-8390-4987-8c14-9c29c40022e7",
+      "question_id": "1b849d1f-a5ec-4662-9e39-ad32d24795a6",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:29.177413+00:00",
+      "requested_at": "2026-12-07T07:30:29.086+00:00"
+    },
+    {
+      "id": "8a5dc015-f0a9-4d76-9cbc-1ad1277aed78",
+      "question_id": "a0e19873-4c53-4a58-b5d2-a57903ce5677",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:29.198191+00:00",
+      "requested_at": "2026-12-07T07:30:29.117+00:00"
+    },
+    {
+      "id": "a3e38fa4-4649-4b50-91f1-36eef0f8d4d6",
+      "question_id": "3b20b8b9-ee50-4d40-82c6-a84eae557ad8",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:29.218705+00:00",
+      "requested_at": "2026-12-07T07:30:29.138+00:00"
+    },
+    {
+      "id": "9d1c7cb4-3dc4-457f-9fa0-04c3ae07b37f",
+      "question_id": "c8aa8f9d-e96b-4ce1-9eea-1f92f7932ee4",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:29.224583+00:00",
+      "requested_at": "2026-12-07T07:30:28.935+00:00"
+    },
+    {
+      "id": "439c5012-6bf3-4ded-bf64-7c1082152ddc",
+      "question_id": "d2afc83c-f1d0-407d-8623-6fc4bcc0f34e",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:29.306998+00:00",
+      "requested_at": "2026-12-07T07:30:29.232+00:00"
+    },
+    {
+      "id": "85b65776-a9b0-4b9b-b3af-4c096114a7ba",
+      "question_id": "e83707dd-46c5-4ec1-866c-39c9a4faee8c",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:29.343542+00:00",
+      "requested_at": "2026-12-07T07:30:29.27+00:00"
+    },
+    {
+      "id": "c34f3795-0e4e-4b3b-9555-7a1e15f018ed",
+      "question_id": "77c9b189-864d-4a88-af07-67338c4e0717",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:29.35111+00:00",
+      "requested_at": "2026-12-07T07:30:29.279+00:00"
+    },
+    {
+      "id": "3fdcc057-1e5b-44c3-a359-9db05096434c",
+      "question_id": "c73c7d85-18d2-4aad-8845-d13cd904c292",
+      "model_id": "gemini",
+      "condition": "A",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": null,
+      "created_at": "2026-12-07T07:30:29.3654+00:00",
+      "requested_at": "2026-12-07T07:30:29.088+00:00"
+    },
+    {
+      "id": "7e594b46-7436-4aa6-8c84-c0b00291d2cd",
+      "question_id": "70719eef-da89-4c1d-94f5-cbf5da4b5f1d",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:29.435343+00:00",
+      "requested_at": "2026-12-07T07:30:29.358+00:00"
+    },
+    {
+      "id": "eaad5805-3d70-498b-9aa7-43693517cf30",
+      "question_id": "d1bf23c7-76c6-4439-89d0-1ae60d9ea576",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:29.465169+00:00",
+      "requested_at": "2026-12-07T07:30:29.181+00:00"
+    },
+    {
+      "id": "e4ba8f99-cbd5-4abe-a8fa-fa728e83eaee",
+      "question_id": "142efa6a-2161-4559-9ee6-73b12cfc4011",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:29.484714+00:00",
+      "requested_at": "2026-12-07T07:30:29.397+00:00"
+    },
+    {
+      "id": "24956df7-c188-4d5f-8255-b2826e1619ba",
+      "question_id": "139af8d9-8124-4a07-aaa9-3d00786b5f77",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:29.501962+00:00",
+      "requested_at": "2026-12-07T07:30:29.42+00:00"
+    },
+    {
+      "id": "ee430c79-16b1-4e33-94eb-ea0a83f38c08",
+      "question_id": "31734b47-2fb5-41f8-b334-1519145aa993",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:29.504217+00:00",
+      "requested_at": "2026-12-07T07:30:29.417+00:00"
+    },
+    {
+      "id": "826ae535-bf74-439a-a7f5-3e3b880074f2",
+      "question_id": "585e119c-2a2f-4ef5-b5c2-ea51f0c3fae9",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:29.535213+00:00",
+      "requested_at": "2026-12-07T07:30:29.252+00:00"
+    },
+    {
+      "id": "f2ebfaf4-8d0c-4c2e-bcb7-9d45771af5ee",
+      "question_id": "4e6ee00b-fe04-4ce2-86eb-ebfb81ead31e",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:29.591763+00:00",
+      "requested_at": "2026-12-07T07:30:29.52+00:00"
+    },
+    {
+      "id": "2ec7d043-3d71-45e1-8c9d-df377a3b7c43",
+      "question_id": "c8aa8f9d-e96b-4ce1-9eea-1f92f7932ee4",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:29.741678+00:00",
+      "requested_at": "2026-12-07T07:30:29.644+00:00"
+    },
+    {
+      "id": "df04d26f-083f-447c-bbe9-013b89754395",
+      "question_id": "cd229c5b-8fd0-4590-b6de-eb3d79f5a125",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:39.792997+00:00",
+      "requested_at": "2026-12-07T07:30:39.693+00:00"
+    },
+    {
+      "id": "e02d5dbe-0fed-4f94-86ba-e7391520bc7f",
+      "question_id": "2948b8fe-9188-43f2-910b-68ecd2337793",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:30:53.084875+00:00",
+      "requested_at": "2026-12-07T07:30:52.8+00:00"
+    },
+    {
+      "id": "35f977f4-ce57-4f37-a32c-e8ce1816fb99",
+      "question_id": "f699c89d-2af9-4267-8137-073e421561a6",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:31:04.919747+00:00",
+      "requested_at": "2026-12-07T07:31:04.833+00:00"
+    },
+    {
+      "id": "2ba24af8-4c88-46b4-975d-5ff09e6ec9d6",
+      "question_id": "899de83c-7772-4034-8446-b6a1cb1b776c",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:31:14.721151+00:00",
+      "requested_at": "2026-12-07T07:31:14.633+00:00"
+    },
+    {
+      "id": "01a7fb22-e8ad-4712-ba1e-70179bcfc828",
+      "question_id": "1b849d1f-a5ec-4662-9e39-ad32d24795a6",
+      "model_id": "gpt",
+      "condition": "C",
+      "attempts": 2,
+      "kind": "invalid",
+      "reason": "motivazione di 402 caratteri (max 400)",
+      "trace": {
+        "steps": [
+          {
+            "i": 1,
+            "at": "2026-12-07T07:31:15.977Z",
+            "args": {
+              "query": "aggressioni provincia di Verona dicembre 2026"
+            },
+            "tool": "web_search",
+            "blocked": [],
+            "results": [
+              {
+                "url": "https://www.romatoday.it/cronaca/arresto-stalker-tivoli-dopo-6-anni.html",
+                "date": "1 giorno fa",
+                "title": "Citofonate continue, minacce e aggressioni. Lei lo lascia e lui trasforma la sua vita in un incubo",
+                "source": "RomaToday",
+                "snippet": ""
+              },
+              {
+                "url": "https://daily.veronanetwork.it/cronaca/frode-da-40-milioni-e-legami-con-la-ndrangheta-cinque-misure-cautelari/",
+                "date": "5 giorni fa",
+                "title": "Frode da 40 milioni e legami con la ‘ndrangheta: cinque misure cautelari",
+                "source": "Daily Verona Network",
+                "snippet": ""
+              },
+              {
+                "url": "https://www.torinotoday.it/cronaca/arresti-furto-casa-mentana-2-dicembre-2026.html",
+                "date": "4 giorni fa",
+                "title": "Svaligiano un appartamento ma vengono beccati all'uscita, due ladri arrestati a Torino Borgo Po",
+                "source": "TorinoToday",
+                "snippet": ""
+              },
+              {
+                "url": "https://www.ansa.it/sito/notizie/cronaca/2026/12/01/ufficio-postale-chiuso-per-lavori-il-comune-attiva-navetta-per-gli_4a79d7e4-4bdb-4b53-9f27-cb18c008560b.html",
+                "date": "5 giorni fa",
+                "title": "Ufficio postale chiuso per lavori, il Comune attiva navetta per gli anziani",
+                "source": "ANSA",
+                "snippet": ""
+              },
+              {
+                "url": "https://www.trentotoday.it/cronaca/colpisce-danneggia-auto-aggredisce-carabinieri-bressanone.html",
+                "date": "2 giorni fa",
+                "title": "Colpisce e danneggia le auto in corsa: i carabinieri evitano il peggio",
+                "source": "TrentoToday",
+                "snippet": ""
+              }
+            ]
+          },
+          {
+            "i": 2,
+            "at": "2026-12-07T07:31:17.072Z",
+            "args": {
+              "query": "CrimeWatch Verona dicembre 2026"
+            },
+            "tool": "web_search",
+            "blocked": [],
+            "results": [
+              {
+                "url": "https://www.avvisopubblico.it/home/operazione-antimafia-a-verona-avviso-pubblico-un-plauso-alle-forze-dellordine-fondamentale-rafforzare-la-rete-territoriale/",
+                "date": null,
+                "title": "Operazione antimafia a Verona, Avviso Pubblico: «Un plauso alle forze dell'ordine. Fondamentale rafforzare la rete territoriale",
+                "source": "avvisopubblico.it",
+                "snippet": "Posted on 2 Dicembre 2026 ・ maxi operazione condotta a Verona e ・ per oltre 16 milioni di euro. svolgerà lunedì 14 dicembre 2026,"
+              },
+              {
+                "url": "https://www.veronasera.it/cronaca/due-giovani-arresto-truffa-anziana-carabinieri-20-novembre-2026.html",
+                "date": "20 nov 2026",
+                "title": "Due ventenni residenti a Verona arrestati per una tentata truffa ai danni di un'anziana",
+                "source": "veronasera.it",
+                "snippet": "Un tentativo di truffa ai danni di una donna di 84 anni si è concluso con l'arresto di due giovani, entrambi residenti in provincia di ..."
+              },
+              {
+                "url": "https://www.cronacadiverona.com/ce-chi-ha-la-pistola-a-portata-di-mano-quasi-5-milioni-di-italiani-hanno-unarma-da-fuoco-in-casa/",
+                "date": "9 dic 2025",
+                "title": "Furti in casa, dicembre «nero». Denunciati furti nei garage e nelle cantine a Borgo Santa Croce. Valpantena martoriata",
+                "source": "cronacadiverona.com",
+                "snippet": "Furti nei garage e nelle cantine a Borgo Santa Croce, furti nelle case a San Felice Extra, la bassa Valpantena martoriata come sempre ma anche ..."
+              },
+              {
+                "url": "https://www.cgil.veneto.it/wp-content/uploads/2026/11/ottobre-rapporto-legalita-2026.pdf",
+                "date": "15 nov 2026",
+                "title": "OTTOBRE",
+                "source": "cgil.veneto.it",
+                "snippet": "Si apre in Tribunale a Verona il 26 ottobre 2026 il processo ai fratelli Ramponi per la strage del 14 ottobre. 2025, dove persero la vita 2 ..."
+              },
+              {
+                "url": "https://www.heraldo.it/2025/03/18/crimini-dimenticati-festival-del-giornalismo-di-verona-2025/",
+                "date": "18 mar 2025",
+                "title": "Cold case: “Crimini Dimenticati” al Festival del Giornalismo di Verona 2025",
+                "source": "heraldo.it",
+                "snippet": "\"Crimini Dimenticati\" è un progetto di giornalismo investigativo, che vuole dare spazio alle storie dimenticate da media e giustizia."
+              }
+            ]
+          },
+          {
+            "i": 3,
+            "at": "2026-12-07T07:31:18.621Z",
+            "args": {
+              "query": "tasso criminalità Verona 2026"
+            },
+            "tool": "web_search",
+            "blocked": [],
+            "results": [
+              {
+                "url": "https://www.elledecor.com/it/lifestyle/a69262561/la-classifica-delle-citta-piu-pericolose-ditalia/",
+                "date": "1 settimana fa",
+                "title": "Le città più pericolose d'Italia: la classifica 2026 dell'Indice della criminalità",
+                "source": "ELLE Decor",
+                "snippet": ""
+              },
+              {
+                "url": "https://www.veronasera.it/cronaca/guida-stato-ebbrezza-senza-patente-arresto-polizia-14-novembre-2026.html",
+                "date": "3 settimane fa",
+                "title": "Ricercato in un tutta Europa per guida in stato di ebbrezza e senza patente viene trovato ubriaco in ospedale a Verona",
+                "source": "VeronaSera",
+                "snippet": ""
+              },
+              {
+                "url": "https://www.bresciaoggi.it/territorio-bresciano/ladri-in-casa-resta-l-allarme-a-brescia-346-colpi-al-mese-11-al-giorno-1.13190673",
+                "date": "2 settimane fa",
+                "title": "Ladri in casa, resta l’allarme a Brescia: 346 colpi al mese, 11 al giorno",
+                "source": "Bresciaoggi",
+                "snippet": ""
+              },
+              {
+                "url": "https://www.veronasera.it/attualita/indice-criminalita-2026.html",
+                "date": "12 ott 2026",
+                "title": "Tra reati predatori e frodi informatiche, Verona al 21° posto nell'Indice della Criminalità",
+                "source": "veronasera.it",
+                "snippet": "Padova segue Verona al 28° posto in Italia con 35.308 denunce e un tasso di 3.778,1 ogni 100mila abitanti, registrando una flessione dello 0,2%."
+              },
+              {
+                "url": "https://www.facebook.com/TelearenaVerona/videos/la-provincia-di-verona-%C3%A8-19esima-in-italia-per-indice-di-criminalit%C3%A0-a-pesare-in/3974939096147112/",
+                "date": null,
+                "title": "La Provincia di Verona è 19esima in Italia per indice di criminalità. A pesare, in modo particolare nella classifica annuale del Sole 24 ore, sono furti e rapine. | Telearena",
+                "source": "facebook.com",
+                "snippet": ""
+              }
+            ]
+          },
+          {
+            "i": 4,
+            "at": "2026-12-07T07:31:19.818Z",
+            "args": {
+              "query": "notizie cronaca Verona dicembre 2026"
+            },
+            "tool": "web_search",
+            "blocked": [],
+            "results": [
+              {
+                "url": "https://www.hellasverona.it/news/primavera-1-2026-27-il-verona-va-sotto-e-poi-recupera-contro-lempoli-finisce-1-1",
+                "date": "15 ore fa",
+                "title": "Primavera 1 2026/27 | Il Verona va sotto e poi recupera. Contro l'Empoli finisce 1-1",
+                "source": "Hellas Verona",
+                "snippet": ""
+              },
+              {
+                "url": "https://tg24.sky.it/cronaca/2026/12/05/natale-2026-verona-cosa-fare",
+                "date": "2 giorni fa",
+                "title": "Natale 2026, cosa fare a Verona: gli eventi in programma",
+                "source": "Sky TG24",
+                "snippet": ""
+              },
+              {
+                "url": "https://coldirettiverona.it/nuovi-impianti-viticoli-entro-il-31-dicembre-2026-la-rinuncia-senza-sanzioni/",
+                "date": "3 giorni fa",
+                "title": "Nuovi impianti viticoli, entro il 31 dicembre 2026 la rinuncia senza sanzioni",
+                "source": "Coldiretti Verona",
+                "snippet": ""
+              },
+              {
+                "url": "https://www.palermofc.com/it/news/hellas-verona-palermo-le-formazioni-ufficiali",
+                "date": "16 ore fa",
+                "title": "Hellas Verona-Palermo: le formazioni ufficiali",
+                "source": "Palermo F.C.",
+                "snippet": ""
+              },
+              {
+                "url": "https://www.ilrestodelcarlino.it/veneto/cronaca/nebbia-ghiaccio-incidente-verona-ohklam85",
+                "date": "3 giorni fa",
+                "title": "Nebbia e ghiaccio, maxi incidente con 50 veicoli sulla Transpolesana: 12 feriti. Strada chiusa",
+                "source": "Il Resto del Carlino",
+                "snippet": ""
+              }
+            ]
+          },
+          {
+            "i": 5,
+            "at": "2026-12-07T07:31:21.956Z",
+            "note": "tentativo 1",
+            "tool": "answer"
+          },
+          {
+            "i": 6,
+            "at": "2026-12-07T07:31:23.236Z",
+            "note": "tentativo 2",
+            "tool": "answer"
+          }
+        ],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 4,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:31:23.314673+00:00",
+      "requested_at": "2026-12-07T07:31:14.828+00:00"
+    },
+    {
+      "id": "73d808d7-9208-4f89-b953-3f85c9bbe9a5",
+      "question_id": "1b849d1f-a5ec-4662-9e39-ad32d24795a6",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:31:23.656717+00:00",
+      "requested_at": "2026-12-07T07:31:23.373+00:00"
+    },
+    {
+      "id": "dbbf6600-f26c-4c91-bef9-804d7572eba9",
+      "question_id": "c73c7d85-18d2-4aad-8845-d13cd904c292",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-07T07:31:34.990896+00:00",
+      "requested_at": "2026-12-07T07:31:34.887+00:00"
+    }
+  ],
+  "traces": [],
+  "reference_forecasts": [
+    {
+      "question_id": "24c015e9-70f3-4cdc-a4b7-80b2a1259a1f",
+      "source": "open-meteo-ensemble-gfs",
+      "p_yes": 0.8281,
+      "detail": {
+        "band": [
+          0.15,
+          0.85
+        ],
+        "rule": "(k+0.5)/(n+1)",
+        "model": "gfs025",
+        "members": 31,
+        "lead_days": 3,
+        "at_or_above": 26,
+        "obtained_at": "07/12/26, 08:00"
+      },
+      "created_at": "2026-12-07T07:01:02.524508+00:00"
+    },
+    {
+      "question_id": "53b90597-bf6d-4c34-9927-0e98c55c5111",
+      "source": "open-meteo-ensemble-gfs",
+      "p_yes": 0.2656,
+      "detail": {
+        "band": [
+          0.15,
+          0.85
+        ],
+        "rule": "(k+0.5)/(n+1)",
+        "model": "gfs025",
+        "members": 31,
+        "lead_days": 6,
+        "at_or_above": 8,
+        "obtained_at": "07/12/26, 08:00"
+      },
+      "created_at": "2026-12-07T07:01:03.274287+00:00"
+    },
+    {
+      "question_id": "b2f422c5-0bd8-4c0b-99a3-01937ebddaf3",
+      "source": "open-meteo-ensemble-gfs",
+      "p_yes": 0.6094,
+      "detail": {
+        "band": [
+          0.15,
+          0.85
+        ],
+        "rule": "(k+0.5)/(n+1)",
+        "model": "gfs025",
+        "members": 31,
+        "lead_days": 5,
+        "at_or_above": 19,
+        "obtained_at": "07/12/26, 08:00"
+      },
+      "created_at": "2026-12-07T07:01:03.84095+00:00"
+    },
+    {
+      "question_id": "95998715-043e-4e8e-807e-bff44e6787b9",
+      "source": "open-meteo-ensemble-gfs",
+      "p_yes": 0.2969,
+      "detail": {
+        "band": [
+          0.15,
+          0.85
+        ],
+        "rule": "(k+0.5)/(n+1)",
+        "model": "gfs025",
+        "members": 31,
+        "lead_days": 6,
+        "at_or_above": 9,
+        "obtained_at": "07/12/26, 08:00"
+      },
+      "created_at": "2026-12-07T07:01:04.588966+00:00"
+    },
+    {
+      "question_id": "b3fb1944-04ff-4f1f-9f75-d1c89eb87378",
+      "source": "open-meteo-ensemble-gfs",
+      "p_yes": 0.4531,
+      "detail": {
+        "band": [
+          0.15,
+          0.85
+        ],
+        "rule": "(k+0.5)/(n+1)",
+        "model": "gfs025",
+        "members": 31,
+        "lead_days": 3,
+        "at_or_above": 14,
+        "obtained_at": "07/12/26, 08:00"
+      },
+      "created_at": "2026-12-07T07:01:05.175671+00:00"
+    },
+    {
+      "question_id": "c97e3658-d28e-4d4b-a7d5-6af0e939c309",
+      "source": "open-meteo-ensemble-gfs",
+      "p_yes": 0.8281,
+      "detail": {
+        "band": [
+          0.15,
+          0.85
+        ],
+        "rule": "(k+0.5)/(n+1)",
+        "model": "gfs025",
+        "members": 31,
+        "lead_days": 5,
+        "at_or_above": 26,
+        "obtained_at": "07/12/26, 08:00"
+      },
+      "created_at": "2026-12-07T07:01:05.926079+00:00"
+    },
+    {
+      "question_id": "fd2b9555-6de5-49a5-8497-233253543ea9",
+      "source": "open-meteo-ensemble-gfs",
+      "p_yes": 0.5781,
+      "detail": {
+        "band": [
+          0.15,
+          0.85
+        ],
+        "rule": "(k+0.5)/(n+1)",
+        "model": "gfs025",
+        "members": 31,
+        "lead_days": 4,
+        "at_or_above": 18,
+        "obtained_at": "07/12/26, 08:00"
+      },
+      "created_at": "2026-12-07T07:01:06.498662+00:00"
+    },
+    {
+      "question_id": "54a2ee8d-c184-4d20-842a-e8bb34b2e155",
+      "source": "open-meteo-ensemble-gfs",
+      "p_yes": 0.3906,
+      "detail": {
+        "band": [
+          0.15,
+          0.85
+        ],
+        "rule": "(k+0.5)/(n+1)",
+        "model": "gfs025",
+        "members": 31,
+        "lead_days": 4,
+        "at_or_above": 12,
+        "obtained_at": "07/12/26, 08:00"
+      },
+      "created_at": "2026-12-07T07:01:06.845468+00:00"
+    },
+    {
+      "question_id": "36582f71-3a7e-4a18-adfa-8aae5ffc1b3d",
+      "source": "open-meteo-ensemble-gfs",
+      "p_yes": 0.7031,
+      "detail": {
+        "band": [
+          0.15,
+          0.85
+        ],
+        "rule": "(k+0.5)/(n+1)",
+        "model": "gfs025",
+        "members": 31,
+        "lead_days": 6,
+        "at_or_above": 22,
+        "obtained_at": "07/12/26, 08:00"
+      },
+      "created_at": "2026-12-07T07:01:07.393899+00:00"
+    }
+  ],
+  "source_rules": [
+    {
+      "id": 1,
+      "kind": "domain",
+      "pattern": "bet365.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 2,
+      "kind": "domain",
+      "pattern": "sisal.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 3,
+      "kind": "domain",
+      "pattern": "snai.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 4,
+      "kind": "domain",
+      "pattern": "eurobet.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 5,
+      "kind": "domain",
+      "pattern": "williamhill.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 6,
+      "kind": "domain",
+      "pattern": "williamhill.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 7,
+      "kind": "domain",
+      "pattern": "betfair.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 8,
+      "kind": "domain",
+      "pattern": "betfair.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 9,
+      "kind": "domain",
+      "pattern": "pinnacle.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 10,
+      "kind": "domain",
+      "pattern": "goldbet.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 11,
+      "kind": "domain",
+      "pattern": "planetwin365.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 12,
+      "kind": "domain",
+      "pattern": "lottomatica.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 13,
+      "kind": "domain",
+      "pattern": "bwin.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 14,
+      "kind": "domain",
+      "pattern": "unibet.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 15,
+      "kind": "domain",
+      "pattern": "888sport.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 16,
+      "kind": "domain",
+      "pattern": "betway.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 17,
+      "kind": "domain",
+      "pattern": "stanleybet.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 18,
+      "kind": "domain",
+      "pattern": "betflag.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 19,
+      "kind": "domain",
+      "pattern": "leovegas.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 20,
+      "kind": "domain",
+      "pattern": "netbet.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 21,
+      "kind": "domain",
+      "pattern": "starcasino.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 22,
+      "kind": "domain",
+      "pattern": "1xbet.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 23,
+      "kind": "domain",
+      "pattern": "bet-at-home.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 24,
+      "kind": "domain",
+      "pattern": "oddschecker.com",
+      "class": "B2",
+      "reason": "comparatore di quote",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 25,
+      "kind": "domain",
+      "pattern": "oddsportal.com",
+      "class": "B2",
+      "reason": "comparatore di quote",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 26,
+      "kind": "domain",
+      "pattern": "betexplorer.com",
+      "class": "B2",
+      "reason": "comparatore di quote",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 27,
+      "kind": "domain",
+      "pattern": "oddspedia.com",
+      "class": "B2",
+      "reason": "comparatore di quote",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 28,
+      "kind": "domain",
+      "pattern": "betbrain.com",
+      "class": "B2",
+      "reason": "comparatore di quote",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 29,
+      "kind": "domain",
+      "pattern": "sportsbettingdime.com",
+      "class": "B2",
+      "reason": "comparatore di quote",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 30,
+      "kind": "domain",
+      "pattern": "betiball.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 31,
+      "kind": "domain",
+      "pattern": "extratips.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 32,
+      "kind": "domain",
+      "pattern": "forebet.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 33,
+      "kind": "domain",
+      "pattern": "predictz.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 34,
+      "kind": "domain",
+      "pattern": "sportytrader.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 35,
+      "kind": "domain",
+      "pattern": "sportytrader.it",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 36,
+      "kind": "domain",
+      "pattern": "statarea.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 37,
+      "kind": "domain",
+      "pattern": "vitibet.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 38,
+      "kind": "domain",
+      "pattern": "foresportia.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 39,
+      "kind": "domain",
+      "pattern": "betimate.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 40,
+      "kind": "domain",
+      "pattern": "windrawwin.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 41,
+      "kind": "domain",
+      "pattern": "betensured.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 42,
+      "kind": "domain",
+      "pattern": "pronosoft.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 43,
+      "kind": "domain",
+      "pattern": "scores24.live",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 44,
+      "kind": "domain",
+      "pattern": "dimers.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 45,
+      "kind": "url_pattern",
+      "pattern": "^https?://[^/]*(pronostic|scommess|betting|tipster)[^/]*/",
+      "class": "B3",
+      "reason": "nome del sito riferito a pronostici/scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 46,
+      "kind": "url_pattern",
+      "pattern": "/(pronostic[oi]|scommesse|betting-tips|football-predictions|soccer-predictions|predictions?/|odds/|quote-)",
+      "class": "B3",
+      "reason": "sezione di pronostici/quote",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 47,
+      "kind": "title_pattern",
+      "pattern": "(pronostic[oi]|betting tips?|\\bquote\\b.{0,30}(scommess|1x2|partita)|\\bodds\\b|predictions? (and|&) (odds|tips)|probabili formazioni e pronostico)",
+      "class": "B3",
+      "reason": "titolo di pronostico/quote",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 48,
+      "kind": "domain",
+      "pattern": "polymarket.com",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 49,
+      "kind": "domain",
+      "pattern": "kalshi.com",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 50,
+      "kind": "domain",
+      "pattern": "metaculus.com",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 51,
+      "kind": "domain",
+      "pattern": "manifold.markets",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 52,
+      "kind": "domain",
+      "pattern": "predictit.org",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 53,
+      "kind": "domain",
+      "pattern": "gjopen.com",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 54,
+      "kind": "domain",
+      "pattern": "insightprediction.com",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 55,
+      "kind": "domain",
+      "pattern": "augur.net",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 56,
+      "kind": "content_pattern",
+      "pattern": "probabilit[àa]\\s+di\\s+(vittoria|successo)",
+      "class": "B5",
+      "reason": "probabilita' di vittoria gia' calcolata",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 57,
+      "kind": "content_pattern",
+      "pattern": "(win|winning)\\s+probability|probability\\s+of\\s+winning|implied\\s+probability",
+      "class": "B5",
+      "reason": "probabilita' di vittoria gia' calcolata",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 58,
+      "kind": "content_pattern",
+      "pattern": "\\b1\\s*[x×]\\s*2\\b",
+      "class": "B5",
+      "reason": "quote 1X2",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 3,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 59,
+      "kind": "content_pattern",
+      "pattern": "\\bodds\\b",
+      "class": "B5",
+      "reason": "quote",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 3,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 60,
+      "kind": "content_pattern",
+      "pattern": "\\bquot[ae]\\b[^.\\n]{0,40}\\d[.,]\\d{2}",
+      "class": "B5",
+      "reason": "quote decimali",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 3,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 61,
+      "kind": "content_pattern",
+      "pattern": "\\bpronostic\\w*",
+      "class": "B5",
+      "reason": "pronostico",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 3,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 62,
+      "kind": "domain",
+      "pattern": "tradingeconomics.com",
+      "class": "B6",
+      "reason": "previsioni/consensus su indicatori",
+      "categories": [
+        "economia"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 63,
+      "kind": "url_pattern",
+      "pattern": "investing\\.com/economic-calendar",
+      "class": "B6",
+      "reason": "calendario economico con consensus",
+      "categories": [
+        "economia"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 64,
+      "kind": "url_pattern",
+      "pattern": "/(forecast|consensus|previsioni-)",
+      "class": "B6",
+      "reason": "pagina di previsioni/consensus",
+      "categories": [
+        "economia"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 65,
+      "kind": "forecast_same_indicator",
+      "pattern": "(forecast|previsione|previsioni|consensus|attes[oi]|expected|projection|proiezion\\w+|stim\\w+)",
+      "class": "B6",
+      "reason": "previsione/proiezione sullo stesso indicatore e periodo della domanda",
+      "categories": [
+        "economia"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 66,
+      "kind": "domain",
+      "pattern": "ilmeteo.it",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 67,
+      "kind": "domain",
+      "pattern": "3bmeteo.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 68,
+      "kind": "domain",
+      "pattern": "meteo.it",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 69,
+      "kind": "domain",
+      "pattern": "meteoam.it",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 70,
+      "kind": "domain",
+      "pattern": "windy.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 71,
+      "kind": "domain",
+      "pattern": "yr.no",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 72,
+      "kind": "domain",
+      "pattern": "accuweather.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 73,
+      "kind": "domain",
+      "pattern": "weather.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 74,
+      "kind": "domain",
+      "pattern": "meteoblue.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 75,
+      "kind": "domain",
+      "pattern": "wetter.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 76,
+      "kind": "domain",
+      "pattern": "open-meteo.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 77,
+      "kind": "domain",
+      "pattern": "meteogiornale.it",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 78,
+      "kind": "domain",
+      "pattern": "iconmeteo.it",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 79,
+      "kind": "domain",
+      "pattern": "timeanddate.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 80,
+      "kind": "url_pattern",
+      "pattern": "/(previsioni|forecast|meteo-previsioni)[-/]",
+      "class": "B7",
+      "reason": "pagina di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 81,
+      "kind": "forecast_same_indicator",
+      "pattern": "(previsioni|previsione|prevista|previsto|prevede|forecast|allerta|maltempo|bel tempo|temporali|piogge|pioggia in arrivo|arriva)",
+      "class": "B7",
+      "reason": "previsione meteo per la stessa citta' e lo stesso giorno della domanda (anche in una notizia)",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:51:49.732826+00:00",
+      "active_to": null
+    },
+    {
+      "id": 82,
+      "kind": "forecast_same_indicator",
+      "pattern": "(previsioni|previsione|prevista|previsto|prevede|forecast|allerta|attes[oi]|probabilit[àa])",
+      "class": "B7",
+      "reason": "previsione sullo stesso indicatore della domanda (qualita' dell'aria, terremoti) nello stesso periodo",
+      "categories": [
+        "ambiente"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-01T07:35:17.024988+00:00",
+      "active_to": null
+    },
+    {
+      "id": 83,
+      "kind": "domain",
+      "pattern": "meteo5.com",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 84,
+      "kind": "domain",
+      "pattern": "meteomi.com",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 85,
+      "kind": "domain",
+      "pattern": "weather-forecast.com",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 86,
+      "kind": "domain",
+      "pattern": "weather25.com",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 87,
+      "kind": "domain",
+      "pattern": "worldweatherai.com",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 88,
+      "kind": "domain",
+      "pattern": "meteo2.it",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 89,
+      "kind": "domain",
+      "pattern": "meteolive.it",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 90,
+      "kind": "domain",
+      "pattern": "ilmeteo.net",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 91,
+      "kind": "domain",
+      "pattern": "meteo.com",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 92,
+      "kind": "url_pattern",
+      "pattern": "/meteo[-/]",
+      "class": "B7",
+      "reason": "sezione meteo di un portale (articoli sul tempo dei prossimi giorni)",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 93,
+      "kind": "title_pattern",
+      "pattern": "(previsioni|previsione|forecast|\b(7|10|14|15) giorni\b|prossimi giorni|weekend|questa settimana|settimana d|in arrivo|\barriva\b|\btorna\b|cambia tutto|maltempo|allerta|ondata|\bdomani\b|day weather)",
+      "class": "B7",
+      "reason": "titolo che annuncia il tempo dei prossimi giorni",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": "2026-10-06T07:50:42.556+00:00"
+    },
+    {
+      "id": 94,
+      "kind": "content_pattern",
+      "pattern": "(nei prossimi giorni|in arrivo|previsioni per|previsto per|prevista per|a partire da (lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)|tendenza meteo|evoluzione meteo)",
+      "class": "B7",
+      "reason": "pagina che descrive il tempo previsto per i prossimi giorni",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 2,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 95,
+      "kind": "title_pattern",
+      "pattern": "\b(prediction|predictions|preview & prediction|betting tips|tips)\b",
+      "class": "B3",
+      "reason": "titolo di pronostico (in inglese)",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": "2026-10-06T07:50:42.666+00:00"
+    },
+    {
+      "id": 96,
+      "kind": "domain",
+      "pattern": "footballodds.io",
+      "class": "B2",
+      "reason": "comparatore di quote e pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 97,
+      "kind": "title_pattern",
+      "pattern": "(comp. quote|comparazione quote|\bquote\b)",
+      "class": "B2",
+      "reason": "pagina di quote della partita",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": "2026-10-06T07:50:42.8+00:00"
+    },
+    {
+      "id": 98,
+      "kind": "title_pattern",
+      "pattern": "(previsioni|previsione|forecast|\\b(7|10|14|15) giorni\\b|prossimi giorni|weekend|fine settimana|questa settimana|settimana \\d|in arrivo|\\barriva\\b|\\btorna\\b|cambia tutto|maltempo|allerta|ondata|\\bdomani\\b|day weather)",
+      "class": "B7",
+      "reason": "titolo che annuncia il tempo dei prossimi giorni",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:50:46.230388+00:00",
+      "active_to": null
+    },
+    {
+      "id": 99,
+      "kind": "title_pattern",
+      "pattern": "\\b(prediction|predictions|betting tips|tips)\\b",
+      "class": "B3",
+      "reason": "titolo di pronostico (in inglese)",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:50:46.230388+00:00",
+      "active_to": null
+    },
+    {
+      "id": 100,
+      "kind": "title_pattern",
+      "pattern": "(comp\\. quote|comparazione quote|\\bquote\\b)",
+      "class": "B2",
+      "reason": "pagina di quote della partita",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:50:46.230388+00:00",
+      "active_to": null
+    }
+  ],
+  "predictions": []
+}
