@@ -1,0 +1,1940 @@
+{
+  "schema": "oracolo-ledger/2",
+  "site": "https://oracolo-sepia.vercel.app",
+  "week_id": "2026-W51",
+  "batch_no": 4,
+  "generated_at": "2026-12-14T07:50:31.311Z",
+  "prev_file_sha256": "90d01800f4d73ee211c5f54756b4b1b746546f66e3a540f5177e99009f0bd47b",
+  "hash_formula": "sha256_hex( question_id | model_id | answer | confidence | rationale_it | created_at_utc ) con '|' come separatore e created_at nel formato YYYY-MM-DDTHH:MM:SS.ffffffZ",
+  "versions": [
+    {
+      "id": "c3",
+      "kind": "context",
+      "source_sha256": "f2718089549b450a7788a8c62e48c293e5a1a2510ea1c56e80ee80cd4644f3ac",
+      "description": "Schema del contesto c3 (condizione B, v2): come c2, ma per le domande meteo solo osservazioni recenti e climatologia, niente previsioni."
+    },
+    {
+      "id": "t5",
+      "kind": "template",
+      "source_sha256": "43bd9997f75ab958bdd1caa603a33ad0b1b8f475bfcf308fecd421efdc48d0ad",
+      "description": "Template v2 dei testi delle domande a fonte strutturata: meteo, calcio, CrimeWatch e le famiglie aggiunte (carburanti MIMIT, cambio BCE, terremoti INGV, qualita' dell'aria, pagine piu' viste di Wikipedia), con le regole di scelta di soglie, date e orari di chiusura."
+    }
+  ],
+  "questions": [
+    {
+      "id": "e3633dc7-349a-46ed-82ac-b88758d10747",
+      "week_id": "2026-W51",
+      "text_it": "Sassuolo batterà Parma in Serie A il 19 dicembre?",
+      "text_en": "Will Sassuolo beat Parma in Serie A on December 19?",
+      "category": "sport",
+      "scope": "italia",
+      "deadline": "2026-12-19T22:59:00+00:00",
+      "event_date": "2026-12-19",
+      "resolve_after": "2026-12-19T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se Sassuolo vince contro Parma la partita di Serie A in programma il 19 dicembre 2026, con il risultato al termine dei tempi regolamentari riportato da football-data.org. L'esito è NO in caso di pareggio o sconfitta.",
+      "expected_source": "football-data.org: risultato ufficiale della partita",
+      "void_policy": "Se la partita viene rinviata, sospesa o annullata e non si disputa entro 7 giorni dalla data prevista, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "type": "footballdata_match",
+        "kickoff": "2026-12-19T14:00:00Z",
+        "match_id": 558480,
+        "away_team": "Parma",
+        "home_team": "Sassuolo"
+      },
+      "status": "open",
+      "created_at": "2026-12-14T07:01:01.844366+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-19T13:00:00+00:00"
+    },
+    {
+      "id": "caeb3792-1f92-4867-8df8-85ec7e783bb7",
+      "week_id": "2026-W51",
+      "text_it": "Milan batterà Como 1907 in Serie A il 19 dicembre?",
+      "text_en": "Will Milan beat Como 1907 in Serie A on December 19?",
+      "category": "sport",
+      "scope": "italia",
+      "deadline": "2026-12-19T22:59:00+00:00",
+      "event_date": "2026-12-19",
+      "resolve_after": "2026-12-19T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se Milan vince contro Como 1907 la partita di Serie A in programma il 19 dicembre 2026, con il risultato al termine dei tempi regolamentari riportato da football-data.org. L'esito è NO in caso di pareggio o sconfitta.",
+      "expected_source": "football-data.org: risultato ufficiale della partita",
+      "void_policy": "Se la partita viene rinviata, sospesa o annullata e non si disputa entro 7 giorni dalla data prevista, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "type": "footballdata_match",
+        "kickoff": "2026-12-19T17:00:00Z",
+        "match_id": 558479,
+        "away_team": "Como 1907",
+        "home_team": "Milan"
+      },
+      "status": "open",
+      "created_at": "2026-12-14T07:01:01.844366+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-19T16:00:00+00:00"
+    },
+    {
+      "id": "ce30689d-e5b5-45b5-a3fb-348ebb62087d",
+      "week_id": "2026-W51",
+      "text_it": "Roma batterà Juventus in Serie A il 19 dicembre?",
+      "text_en": "Will Roma beat Juventus in Serie A on December 19?",
+      "category": "sport",
+      "scope": "italia",
+      "deadline": "2026-12-19T22:59:00+00:00",
+      "event_date": "2026-12-19",
+      "resolve_after": "2026-12-19T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se Roma vince contro Juventus la partita di Serie A in programma il 19 dicembre 2026, con il risultato al termine dei tempi regolamentari riportato da football-data.org. L'esito è NO in caso di pareggio o sconfitta.",
+      "expected_source": "football-data.org: risultato ufficiale della partita",
+      "void_policy": "Se la partita viene rinviata, sospesa o annullata e non si disputa entro 7 giorni dalla data prevista, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "type": "footballdata_match",
+        "kickoff": "2026-12-19T19:45:00Z",
+        "match_id": 558481,
+        "away_team": "Juventus",
+        "home_team": "Roma"
+      },
+      "status": "open",
+      "created_at": "2026-12-14T07:01:01.844366+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-19T18:45:00+00:00"
+    },
+    {
+      "id": "9d63f562-1b07-434d-9b39-380fa4f21446",
+      "week_id": "2026-W51",
+      "text_it": "Fiorentina batterà Bologna in Serie A il 20 dicembre?",
+      "text_en": "Will Fiorentina beat Bologna in Serie A on December 20?",
+      "category": "sport",
+      "scope": "italia",
+      "deadline": "2026-12-20T22:59:00+00:00",
+      "event_date": "2026-12-20",
+      "resolve_after": "2026-12-20T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se Fiorentina vince contro Bologna la partita di Serie A in programma il 20 dicembre 2026, con il risultato al termine dei tempi regolamentari riportato da football-data.org. L'esito è NO in caso di pareggio o sconfitta.",
+      "expected_source": "football-data.org: risultato ufficiale della partita",
+      "void_policy": "Se la partita viene rinviata, sospesa o annullata e non si disputa entro 7 giorni dalla data prevista, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "type": "footballdata_match",
+        "kickoff": "2026-12-20T11:30:00Z",
+        "match_id": 558484,
+        "away_team": "Bologna",
+        "home_team": "Fiorentina"
+      },
+      "status": "open",
+      "created_at": "2026-12-14T07:01:01.844366+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-20T10:30:00+00:00"
+    },
+    {
+      "id": "ac04c409-ada0-4ebd-b785-d1e5eaca01ce",
+      "week_id": "2026-W51",
+      "text_it": "Nella settimana dal 15 dicembre al 21 dicembre 2026, CrimeWatch registrerà almeno 9 aggressioni in tutta la provincia di Verona?",
+      "text_en": "In the week from December 15 to December 21, 2026, will CrimeWatch record at least 9 assaults in the whole province of Verona?",
+      "category": "verona_aggressione",
+      "scope": "verona",
+      "deadline": "2026-12-21T22:59:00+00:00",
+      "event_date": "2026-12-21",
+      "resolve_after": "2026-12-25T23:00:00+00:00",
+      "resolution_criteria": "L'esito e' SI' se CrimeWatch registra almeno 9 eventi di categoria \"aggressione\" nella provincia di Verona, con data del fatto dal 2026-12-15 al 2026-12-21; altrimenti NO. Il conteggio si fa il 2026-12-26, cioe' 5 giorni dopo la chiusura del periodo, perche' CrimeWatch registra i fatti con un ritardo mediano di circa 2,6 giorni.",
+      "expected_source": "CrimeWatch: osservatorio sulla criminalità di Verona (aggregazione da fonti pubbliche), tabella eventi",
+      "void_policy": "Se la raccolta di CrimeWatch non risulta attiva dopo la chiusura del periodo, la domanda resta senza esito (non risolta) e non riceve punteggio.",
+      "resolution_spec": {
+        "op": "gte",
+        "to": "2026-12-21",
+        "from": "2026-12-15",
+        "type": "crimewatch_count",
+        "zona": "tutte",
+        "categoria": "aggressione",
+        "threshold": 9
+      },
+      "status": "open",
+      "created_at": "2026-12-14T07:01:01.844366+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-14T23:00:00+00:00"
+    },
+    {
+      "id": "50bca156-5961-4d40-9546-c5ddfbdc9a14",
+      "week_id": "2026-W51",
+      "text_it": "Nella settimana dal 15 dicembre al 21 dicembre 2026, CrimeWatch registrerà almeno 8 furti in tutta la provincia di Verona?",
+      "text_en": "In the week from December 15 to December 21, 2026, will CrimeWatch record at least 8 thefts in the whole province of Verona?",
+      "category": "verona_furto",
+      "scope": "verona",
+      "deadline": "2026-12-21T22:59:00+00:00",
+      "event_date": "2026-12-21",
+      "resolve_after": "2026-12-25T23:00:00+00:00",
+      "resolution_criteria": "L'esito e' SI' se CrimeWatch registra almeno 8 eventi di categoria \"furto\" nella provincia di Verona, con data del fatto dal 2026-12-15 al 2026-12-21; altrimenti NO. Il conteggio si fa il 2026-12-26, cioe' 5 giorni dopo la chiusura del periodo, perche' CrimeWatch registra i fatti con un ritardo mediano di circa 2,6 giorni.",
+      "expected_source": "CrimeWatch: osservatorio sulla criminalità di Verona (aggregazione da fonti pubbliche), tabella eventi",
+      "void_policy": "Se la raccolta di CrimeWatch non risulta attiva dopo la chiusura del periodo, la domanda resta senza esito (non risolta) e non riceve punteggio.",
+      "resolution_spec": {
+        "op": "gte",
+        "to": "2026-12-21",
+        "from": "2026-12-15",
+        "type": "crimewatch_count",
+        "zona": "tutte",
+        "categoria": "furto",
+        "threshold": 8
+      },
+      "status": "open",
+      "created_at": "2026-12-14T07:01:01.844366+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-14T23:00:00+00:00"
+    },
+    {
+      "id": "7ea793f0-e092-480e-8b7c-11a7de20e807",
+      "week_id": "2026-W51",
+      "text_it": "Nella settimana dal 15 dicembre al 21 dicembre 2026, CrimeWatch registrerà almeno 7 episodi di spaccio in tutta la provincia di Verona?",
+      "text_en": "In the week from December 15 to December 21, 2026, will CrimeWatch record at least 7 drug dealing cases in the whole province of Verona?",
+      "category": "verona_spaccio",
+      "scope": "verona",
+      "deadline": "2026-12-21T22:59:00+00:00",
+      "event_date": "2026-12-21",
+      "resolve_after": "2026-12-25T23:00:00+00:00",
+      "resolution_criteria": "L'esito e' SI' se CrimeWatch registra almeno 7 eventi di categoria \"spaccio\" nella provincia di Verona, con data del fatto dal 2026-12-15 al 2026-12-21; altrimenti NO. Il conteggio si fa il 2026-12-26, cioe' 5 giorni dopo la chiusura del periodo, perche' CrimeWatch registra i fatti con un ritardo mediano di circa 2,6 giorni.",
+      "expected_source": "CrimeWatch: osservatorio sulla criminalità di Verona (aggregazione da fonti pubbliche), tabella eventi",
+      "void_policy": "Se la raccolta di CrimeWatch non risulta attiva dopo la chiusura del periodo, la domanda resta senza esito (non risolta) e non riceve punteggio.",
+      "resolution_spec": {
+        "op": "gte",
+        "to": "2026-12-21",
+        "from": "2026-12-15",
+        "type": "crimewatch_count",
+        "zona": "tutte",
+        "categoria": "spaccio",
+        "threshold": 7
+      },
+      "status": "open",
+      "created_at": "2026-12-14T07:01:01.844366+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-14T23:00:00+00:00"
+    },
+    {
+      "id": "fe14d5ba-bac4-4142-86bd-3e9d17553949",
+      "week_id": "2026-W51",
+      "text_it": "Nella settimana dal 15 dicembre al 21 dicembre 2026, CrimeWatch registrerà almeno 6 eventi di ordine pubblico in tutta la provincia di Verona?",
+      "text_en": "In the week from December 15 to December 21, 2026, will CrimeWatch record at least 6 public order events in the whole province of Verona?",
+      "category": "verona_ordine_pubblico",
+      "scope": "verona",
+      "deadline": "2026-12-21T22:59:00+00:00",
+      "event_date": "2026-12-21",
+      "resolve_after": "2026-12-25T23:00:00+00:00",
+      "resolution_criteria": "L'esito e' SI' se CrimeWatch registra almeno 6 eventi di categoria \"ordine_pubblico\" nella provincia di Verona, con data del fatto dal 2026-12-15 al 2026-12-21; altrimenti NO. Il conteggio si fa il 2026-12-26, cioe' 5 giorni dopo la chiusura del periodo, perche' CrimeWatch registra i fatti con un ritardo mediano di circa 2,6 giorni.",
+      "expected_source": "CrimeWatch: osservatorio sulla criminalità di Verona (aggregazione da fonti pubbliche), tabella eventi",
+      "void_policy": "Se la raccolta di CrimeWatch non risulta attiva dopo la chiusura del periodo, la domanda resta senza esito (non risolta) e non riceve punteggio.",
+      "resolution_spec": {
+        "op": "gte",
+        "to": "2026-12-21",
+        "from": "2026-12-15",
+        "type": "crimewatch_count",
+        "zona": "tutte",
+        "categoria": "ordine_pubblico",
+        "threshold": 6
+      },
+      "status": "open",
+      "created_at": "2026-12-14T07:01:01.844366+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-14T23:00:00+00:00"
+    },
+    {
+      "id": "d7510fdb-96bc-45b1-bdeb-b2c191f46ab8",
+      "week_id": "2026-W51",
+      "text_it": "Nella settimana dal 15 dicembre al 21 dicembre 2026, CrimeWatch registrerà almeno 4 rapine in tutta la provincia di Verona?",
+      "text_en": "In the week from December 15 to December 21, 2026, will CrimeWatch record at least 4 robberies in the whole province of Verona?",
+      "category": "verona_rapina",
+      "scope": "verona",
+      "deadline": "2026-12-21T22:59:00+00:00",
+      "event_date": "2026-12-21",
+      "resolve_after": "2026-12-25T23:00:00+00:00",
+      "resolution_criteria": "L'esito e' SI' se CrimeWatch registra almeno 4 eventi di categoria \"rapina\" nella provincia di Verona, con data del fatto dal 2026-12-15 al 2026-12-21; altrimenti NO. Il conteggio si fa il 2026-12-26, cioe' 5 giorni dopo la chiusura del periodo, perche' CrimeWatch registra i fatti con un ritardo mediano di circa 2,6 giorni.",
+      "expected_source": "CrimeWatch: osservatorio sulla criminalità di Verona (aggregazione da fonti pubbliche), tabella eventi",
+      "void_policy": "Se la raccolta di CrimeWatch non risulta attiva dopo la chiusura del periodo, la domanda resta senza esito (non risolta) e non riceve punteggio.",
+      "resolution_spec": {
+        "op": "gte",
+        "to": "2026-12-21",
+        "from": "2026-12-15",
+        "type": "crimewatch_count",
+        "zona": "tutte",
+        "categoria": "rapina",
+        "threshold": 4
+      },
+      "status": "open",
+      "created_at": "2026-12-14T07:01:01.844366+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-14T23:00:00+00:00"
+    },
+    {
+      "id": "c4572a67-7ec3-4f7d-a6fe-b042d6fcac22",
+      "week_id": "2026-W51",
+      "text_it": "Nella settimana dal 15 dicembre al 21 dicembre 2026, CrimeWatch registrerà almeno 4 aggressioni nel comune di Verona?",
+      "text_en": "In the week from December 15 to December 21, 2026, will CrimeWatch record at least 4 assaults in the municipality of Verona?",
+      "category": "verona_aggressione",
+      "scope": "verona",
+      "deadline": "2026-12-21T22:59:00+00:00",
+      "event_date": "2026-12-21",
+      "resolve_after": "2026-12-25T23:00:00+00:00",
+      "resolution_criteria": "L'esito e' SI' se CrimeWatch registra almeno 4 eventi di categoria \"aggressione\" nel comune di Verona, con data del fatto dal 2026-12-15 al 2026-12-21; altrimenti NO. Il conteggio si fa il 2026-12-26, cioe' 5 giorni dopo la chiusura del periodo, perche' CrimeWatch registra i fatti con un ritardo mediano di circa 2,6 giorni.",
+      "expected_source": "CrimeWatch: osservatorio sulla criminalità di Verona (aggregazione da fonti pubbliche), tabella eventi",
+      "void_policy": "Se la raccolta di CrimeWatch non risulta attiva dopo la chiusura del periodo, la domanda resta senza esito (non risolta) e non riceve punteggio.",
+      "resolution_spec": {
+        "op": "gte",
+        "to": "2026-12-21",
+        "from": "2026-12-15",
+        "type": "crimewatch_count",
+        "zona": "citta",
+        "categoria": "aggressione",
+        "threshold": 4
+      },
+      "status": "open",
+      "created_at": "2026-12-14T07:01:01.844366+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-14T23:00:00+00:00"
+    },
+    {
+      "id": "5c7813cc-7e2e-43df-aa81-573c90078987",
+      "week_id": "2026-W51",
+      "text_it": "Nel periodo dal 15 dicembre al 21 dicembre 2026 (compresi) l'INGV registrerà almeno un terremoto di magnitudo 4,0 o superiore nell'area dell'Italia?",
+      "text_en": "From December 15 to December 21, 2026 (inclusive), will INGV record at least one earthquake of magnitude 4.0 or higher in the Italian area?",
+      "category": "ambiente",
+      "scope": "italia",
+      "deadline": "2026-12-21T22:59:00+00:00",
+      "event_date": "2026-12-21",
+      "resolve_after": "2026-12-22T23:00:00+00:00",
+      "resolution_criteria": "L'esito è SÌ se il catalogo degli eventi sismici dell'INGV (servizio FDSN) contiene almeno un evento di tipo terremoto con magnitudo (di qualsiasi tipo) pari o superiore a 4,0, con epicentro nel rettangolo di latitudine 35-48 e longitudine 6-19 gradi, con tempo origine tra le 00:00 del 15 dicembre e le 23:59 del 21 dicembre 2026 (ora italiana). L'esito è NO altrimenti. Il catalogo si legge due giorni dopo la fine del periodo.",
+      "expected_source": "INGV (webservices.ingv.it): catalogo degli eventi sismici, servizio fdsnws-event",
+      "void_policy": "Se il servizio INGV non è consultabile entro 7 giorni dalla fine del periodo, la domanda è annullata (nessun punteggio).",
+      "resolution_spec": {
+        "to": "2026-12-21",
+        "mag": 4,
+        "from": "2026-12-15",
+        "type": "ingv_quake",
+        "period_terms": [
+          "15 dicembre",
+          "21 dicembre",
+          "21 dicembre 2026"
+        ],
+        "indicator_terms": [
+          "terremoto",
+          "terremoti",
+          "sisma"
+        ]
+      },
+      "status": "open",
+      "created_at": "2026-12-14T07:01:01.844366+00:00",
+      "referee_version": "t5",
+      "design": "v2",
+      "closes_at": "2026-12-14T23:00:00+00:00"
+    }
+  ],
+  "contexts": [
+    {
+      "question_id": "e3633dc7-349a-46ed-82ac-b88758d10747",
+      "query_used": "football-data:standings:SA",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Classifica Serie A (football-data.org): Sassuolo e Parma",
+          "source": "football-data.org (classifica)",
+          "snippet": "Dati ottenuti il 14/12/26, 08:00. Sassuolo: 17° posto, 12 punti in 15 partite (3 vittorie, 3 pareggi, 9 sconfitte, gol 18-33). Parma: 18° posto, 11 punti in 15 partite (3 vittorie, 2 pareggi, 10 sconfitte, gol 11-26). Partita in casa di Sassuolo."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-14T07:01:05.655+00:00",
+      "hash": "27409a6b2b0932f9d410e9c973115e9b8ff86a357430be583203233f78bfff74",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "ac04c409-ada0-4ebd-b785-d1e5eaca01ce",
+      "query_used": "crimewatch:baseline:aggressione:tutte",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "CrimeWatch: conteggi settimanali \"aggressione\" (provincia)",
+          "source": "CrimeWatch (aggregazione da fonti pubbliche)",
+          "snippet": "Dati letti il 14/12/26, 08:00. Ultime 8 settimane complete (da 2026-10-12): 11, 9, 4, 10, 6, 9, 4, 8. Mediana 8.5, minimo 4, massimo 11. Ritardo di registrazione mediano ~2,6 giorni."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-14T07:01:06.75+00:00",
+      "hash": "e1238bf9ef67cb2c2e2d03ccf669c9737ee4f7088fa910bba33636d2efa3e8a5",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "fe14d5ba-bac4-4142-86bd-3e9d17553949",
+      "query_used": "crimewatch:baseline:ordine_pubblico:tutte",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "CrimeWatch: conteggi settimanali \"ordine_pubblico\" (provincia)",
+          "source": "CrimeWatch (aggregazione da fonti pubbliche)",
+          "snippet": "Dati letti il 14/12/26, 08:00. Ultime 8 settimane complete (da 2026-10-12): 19, 13, 6, 4, 5, 4, 3, 9. Mediana 5.5, minimo 3, massimo 19. Ritardo di registrazione mediano ~2,6 giorni."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-14T07:01:07.516+00:00",
+      "hash": "e5ad94b488bb8d749b8d027304f96d2cf6ae7937e3f6b9f90b5dfb1ebffed34a",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "d7510fdb-96bc-45b1-bdeb-b2c191f46ab8",
+      "query_used": "crimewatch:baseline:rapina:tutte",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "CrimeWatch: conteggi settimanali \"rapina\" (provincia)",
+          "source": "CrimeWatch (aggregazione da fonti pubbliche)",
+          "snippet": "Dati letti il 14/12/26, 08:00. Ultime 8 settimane complete (da 2026-10-12): 3, 0, 1, 7, 9, 2, 6, 4. Mediana 3.5, minimo 0, massimo 9. Ritardo di registrazione mediano ~2,6 giorni."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-14T07:01:07.766+00:00",
+      "hash": "0d7e7a57b00a4d72baaceda4bb33a503cf0a21ec78ca00229527fc3491511c48",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "caeb3792-1f92-4867-8df8-85ec7e783bb7",
+      "query_used": "football-data:standings:SA",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Classifica Serie A (football-data.org): Milan e Como 1907",
+          "source": "football-data.org (classifica)",
+          "snippet": "Dati ottenuti il 14/12/26, 08:00. Milan: 3° posto, 34 punti in 15 partite (10 vittorie, 4 pareggi, 1 sconfitte, gol 31-15). Como 1907: 5° posto, 32 punti in 15 partite (10 vittorie, 2 pareggi, 3 sconfitte, gol 25-13). Partita in casa di Milan."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-14T07:01:05.917+00:00",
+      "hash": "64534d7ef5950486ae9b08175121d756628d28f6c4f8f9b77083b13b357681ef",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "ce30689d-e5b5-45b5-a3fb-348ebb62087d",
+      "query_used": "football-data:standings:SA",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Classifica Serie A (football-data.org): Roma e Juventus",
+          "source": "football-data.org (classifica)",
+          "snippet": "Dati ottenuti il 14/12/26, 08:00. Roma: 4° posto, 33 punti in 15 partite (10 vittorie, 3 pareggi, 2 sconfitte, gol 41-14). Juventus: 7° posto, 24 punti in 14 partite (7 vittorie, 3 pareggi, 4 sconfitte, gol 23-15). Partita in casa di Roma."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-14T07:01:06.177+00:00",
+      "hash": "8a24584c1c07647cc625ad671a6d928b9e2ecfab0515f0f87859e3dbedb955e4",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "9d63f562-1b07-434d-9b39-380fa4f21446",
+      "query_used": "football-data:standings:SA",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Classifica Serie A (football-data.org): Fiorentina e Bologna",
+          "source": "football-data.org (classifica)",
+          "snippet": "Dati ottenuti il 14/12/26, 08:00. Fiorentina: 16° posto, 12 punti in 15 partite (3 vittorie, 3 pareggi, 9 sconfitte, gol 20-31). Bologna: 8° posto, 22 punti in 15 partite (6 vittorie, 4 pareggi, 5 sconfitte, gol 19-17). Partita in casa di Fiorentina."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-14T07:01:06.491+00:00",
+      "hash": "9a2e79a9e15f5cb30d53637a1d8bbe8ac5411433dc1fc44149dd5891becbc7e4",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "50bca156-5961-4d40-9546-c5ddfbdc9a14",
+      "query_used": "crimewatch:baseline:furto:tutte",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "CrimeWatch: conteggi settimanali \"furto\" (provincia)",
+          "source": "CrimeWatch (aggregazione da fonti pubbliche)",
+          "snippet": "Dati letti il 14/12/26, 08:00. Ultime 8 settimane complete (da 2026-10-12): 13, 6, 5, 4, 10, 12, 6, 12. Mediana 8, minimo 4, massimo 13. Ritardo di registrazione mediano ~2,6 giorni."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-14T07:01:07.012+00:00",
+      "hash": "0bc5801fa1c25219c344fe672e70228476ca46f226f8575a301d981bbe44ae81",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "7ea793f0-e092-480e-8b7c-11a7de20e807",
+      "query_used": "crimewatch:baseline:spaccio:tutte",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "CrimeWatch: conteggi settimanali \"spaccio\" (provincia)",
+          "source": "CrimeWatch (aggregazione da fonti pubbliche)",
+          "snippet": "Dati letti il 14/12/26, 08:00. Ultime 8 settimane complete (da 2026-10-12): 14, 14, 2, 2, 8, 8, 4, 6. Mediana 7, minimo 2, massimo 14. Ritardo di registrazione mediano ~2,6 giorni."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-14T07:01:07.256+00:00",
+      "hash": "07f981a7cd0902c9522acae744a70e528b7aff3c652f290447a1a1c3fb08dabe",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "c4572a67-7ec3-4f7d-a6fe-b042d6fcac22",
+      "query_used": "crimewatch:baseline:aggressione:citta",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "CrimeWatch: conteggi settimanali \"aggressione\" (comune di Verona)",
+          "source": "CrimeWatch (aggregazione da fonti pubbliche)",
+          "snippet": "Dati letti il 14/12/26, 08:00. Ultime 8 settimane complete (da 2026-10-12): 1, 5, 2, 3, 3, 8, 4, 7. Mediana 3.5, minimo 1, massimo 8. Ritardo di registrazione mediano ~2,6 giorni."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-14T07:01:08.013+00:00",
+      "hash": "50413637a3836c92b4f52535b066192a0f53a1746cbe8e3b88d8d4e7dcad1661",
+      "error": null,
+      "schema_version": "c3"
+    },
+    {
+      "question_id": "5c7813cc-7e2e-43df-aa81-573c90078987",
+      "query_used": "ingv:quake:4",
+      "items": [
+        {
+          "url": null,
+          "date": null,
+          "kind": "data",
+          "title": "Terremoti di magnitudo 4,0 o più in Italia, storico settimanale (INGV)",
+          "source": "INGV (catalogo eventi sismici)",
+          "snippet": "Dati ottenuti il 14/12/26, 08:00. Area: latitudine 35-48, longitudine 6-19. Eventi di magnitudo 4,0 o più nelle ultime 8 settimane (dalla più lontana): 7, 0, 0, 1, 1, 0, 0, 1. Nelle ultime 52 settimane almeno un evento nel 44% delle settimane."
+        }
+      ],
+      "n_items": 1,
+      "collected_at": "2026-12-14T07:01:09.026+00:00",
+      "hash": "8b5e74ced0040a333026de97fe6c995764d91996c424d65af6a12c48a6041122",
+      "error": null,
+      "schema_version": "c3"
+    }
+  ],
+  "failures": [
+    {
+      "id": "ddf6619c-98ff-4820-beb3-8f7563e19aa4",
+      "question_id": "50bca156-5961-4d40-9546-c5ddfbdc9a14",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-14T07:50:28.6574+00:00",
+      "requested_at": "2026-12-14T07:50:28.544+00:00"
+    },
+    {
+      "id": "229d7374-eefb-4c83-863e-80f68ae29f5c",
+      "question_id": "ce30689d-e5b5-45b5-a3fb-348ebb62087d",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-14T07:50:28.65937+00:00",
+      "requested_at": "2026-12-14T07:50:28.541+00:00"
+    },
+    {
+      "id": "6995e2d5-630c-4550-8347-3590cf6a8816",
+      "question_id": "e3633dc7-349a-46ed-82ac-b88758d10747",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-14T07:50:28.674721+00:00",
+      "requested_at": "2026-12-14T07:50:28.537+00:00"
+    },
+    {
+      "id": "267093b4-80f0-4bad-84f4-6e8009ee4533",
+      "question_id": "caeb3792-1f92-4867-8df8-85ec7e783bb7",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-14T07:50:28.688425+00:00",
+      "requested_at": "2026-12-14T07:50:28.54+00:00"
+    },
+    {
+      "id": "63d284e9-0a73-4316-9ad0-6dc0098cc5a8",
+      "question_id": "ac04c409-ada0-4ebd-b785-d1e5eaca01ce",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-14T07:50:28.6945+00:00",
+      "requested_at": "2026-12-14T07:50:28.543+00:00"
+    },
+    {
+      "id": "90acdd48-92e6-4323-94d5-62fee5104771",
+      "question_id": "9d63f562-1b07-434d-9b39-380fa4f21446",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-14T07:50:28.749215+00:00",
+      "requested_at": "2026-12-14T07:50:28.542+00:00"
+    },
+    {
+      "id": "645152e3-30a5-446c-ba7a-daeaa958f273",
+      "question_id": "fe14d5ba-bac4-4142-86bd-3e9d17553949",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-14T07:50:28.863288+00:00",
+      "requested_at": "2026-12-14T07:50:28.745+00:00"
+    },
+    {
+      "id": "6a2ef80f-b86e-41a8-9e7c-e58403e1a38d",
+      "question_id": "c4572a67-7ec3-4f7d-a6fe-b042d6fcac22",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-14T07:50:28.872146+00:00",
+      "requested_at": "2026-12-14T07:50:28.761+00:00"
+    },
+    {
+      "id": "85777c4b-ef35-4374-b736-1ce23c99f54b",
+      "question_id": "7ea793f0-e092-480e-8b7c-11a7de20e807",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-14T07:50:28.982867+00:00",
+      "requested_at": "2026-12-14T07:50:28.739+00:00"
+    },
+    {
+      "id": "990275da-f105-44cb-9ce1-fbd753e9fe01",
+      "question_id": "5c7813cc-7e2e-43df-aa81-573c90078987",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-14T07:50:29.07995+00:00",
+      "requested_at": "2026-12-14T07:50:28.763+00:00"
+    },
+    {
+      "id": "099278f9-278b-42ea-96c7-3755ac5d9835",
+      "question_id": "d7510fdb-96bc-45b1-bdeb-b2c191f46ab8",
+      "model_id": "gemini",
+      "condition": "C",
+      "attempts": 1,
+      "kind": "no_response",
+      "reason": "OpenRouter 404 (google/gemini-2.5-flash): {\"error\":{\"message\":\"google/gemini-2.5-flash is no longer available on OpenRouter: no provider serves this model anymore. See available models at https://open",
+      "trace": {
+        "steps": [],
+        "n_pages": 0,
+        "n_blocked": 0,
+        "n_searches": 0,
+        "rules_hash": "872bc1b34776d3ef37242105bbb92ffa4e63eabaea7136a32df07164619cbe22"
+      },
+      "created_at": "2026-12-14T07:50:29.083226+00:00",
+      "requested_at": "2026-12-14T07:50:28.758+00:00"
+    }
+  ],
+  "traces": [],
+  "reference_forecasts": [],
+  "source_rules": [
+    {
+      "id": 1,
+      "kind": "domain",
+      "pattern": "bet365.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 2,
+      "kind": "domain",
+      "pattern": "sisal.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 3,
+      "kind": "domain",
+      "pattern": "snai.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 4,
+      "kind": "domain",
+      "pattern": "eurobet.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 5,
+      "kind": "domain",
+      "pattern": "williamhill.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 6,
+      "kind": "domain",
+      "pattern": "williamhill.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 7,
+      "kind": "domain",
+      "pattern": "betfair.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 8,
+      "kind": "domain",
+      "pattern": "betfair.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 9,
+      "kind": "domain",
+      "pattern": "pinnacle.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 10,
+      "kind": "domain",
+      "pattern": "goldbet.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 11,
+      "kind": "domain",
+      "pattern": "planetwin365.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 12,
+      "kind": "domain",
+      "pattern": "lottomatica.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 13,
+      "kind": "domain",
+      "pattern": "bwin.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 14,
+      "kind": "domain",
+      "pattern": "unibet.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 15,
+      "kind": "domain",
+      "pattern": "888sport.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 16,
+      "kind": "domain",
+      "pattern": "betway.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 17,
+      "kind": "domain",
+      "pattern": "stanleybet.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 18,
+      "kind": "domain",
+      "pattern": "betflag.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 19,
+      "kind": "domain",
+      "pattern": "leovegas.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 20,
+      "kind": "domain",
+      "pattern": "netbet.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 21,
+      "kind": "domain",
+      "pattern": "starcasino.it",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 22,
+      "kind": "domain",
+      "pattern": "1xbet.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 23,
+      "kind": "domain",
+      "pattern": "bet-at-home.com",
+      "class": "B1",
+      "reason": "operatore di scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 24,
+      "kind": "domain",
+      "pattern": "oddschecker.com",
+      "class": "B2",
+      "reason": "comparatore di quote",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 25,
+      "kind": "domain",
+      "pattern": "oddsportal.com",
+      "class": "B2",
+      "reason": "comparatore di quote",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 26,
+      "kind": "domain",
+      "pattern": "betexplorer.com",
+      "class": "B2",
+      "reason": "comparatore di quote",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 27,
+      "kind": "domain",
+      "pattern": "oddspedia.com",
+      "class": "B2",
+      "reason": "comparatore di quote",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 28,
+      "kind": "domain",
+      "pattern": "betbrain.com",
+      "class": "B2",
+      "reason": "comparatore di quote",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 29,
+      "kind": "domain",
+      "pattern": "sportsbettingdime.com",
+      "class": "B2",
+      "reason": "comparatore di quote",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 30,
+      "kind": "domain",
+      "pattern": "betiball.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 31,
+      "kind": "domain",
+      "pattern": "extratips.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 32,
+      "kind": "domain",
+      "pattern": "forebet.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 33,
+      "kind": "domain",
+      "pattern": "predictz.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 34,
+      "kind": "domain",
+      "pattern": "sportytrader.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 35,
+      "kind": "domain",
+      "pattern": "sportytrader.it",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 36,
+      "kind": "domain",
+      "pattern": "statarea.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 37,
+      "kind": "domain",
+      "pattern": "vitibet.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 38,
+      "kind": "domain",
+      "pattern": "foresportia.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 39,
+      "kind": "domain",
+      "pattern": "betimate.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 40,
+      "kind": "domain",
+      "pattern": "windrawwin.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 41,
+      "kind": "domain",
+      "pattern": "betensured.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 42,
+      "kind": "domain",
+      "pattern": "pronosoft.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 43,
+      "kind": "domain",
+      "pattern": "scores24.live",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 44,
+      "kind": "domain",
+      "pattern": "dimers.com",
+      "class": "B3",
+      "reason": "sito di pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 45,
+      "kind": "url_pattern",
+      "pattern": "^https?://[^/]*(pronostic|scommess|betting|tipster)[^/]*/",
+      "class": "B3",
+      "reason": "nome del sito riferito a pronostici/scommesse",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 46,
+      "kind": "url_pattern",
+      "pattern": "/(pronostic[oi]|scommesse|betting-tips|football-predictions|soccer-predictions|predictions?/|odds/|quote-)",
+      "class": "B3",
+      "reason": "sezione di pronostici/quote",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 47,
+      "kind": "title_pattern",
+      "pattern": "(pronostic[oi]|betting tips?|\\bquote\\b.{0,30}(scommess|1x2|partita)|\\bodds\\b|predictions? (and|&) (odds|tips)|probabili formazioni e pronostico)",
+      "class": "B3",
+      "reason": "titolo di pronostico/quote",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 48,
+      "kind": "domain",
+      "pattern": "polymarket.com",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 49,
+      "kind": "domain",
+      "pattern": "kalshi.com",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 50,
+      "kind": "domain",
+      "pattern": "metaculus.com",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 51,
+      "kind": "domain",
+      "pattern": "manifold.markets",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 52,
+      "kind": "domain",
+      "pattern": "predictit.org",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 53,
+      "kind": "domain",
+      "pattern": "gjopen.com",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 54,
+      "kind": "domain",
+      "pattern": "insightprediction.com",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 55,
+      "kind": "domain",
+      "pattern": "augur.net",
+      "class": "B4",
+      "reason": "mercato predittivo / aggregatore di previsioni",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 56,
+      "kind": "content_pattern",
+      "pattern": "probabilit[àa]\\s+di\\s+(vittoria|successo)",
+      "class": "B5",
+      "reason": "probabilita' di vittoria gia' calcolata",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 57,
+      "kind": "content_pattern",
+      "pattern": "(win|winning)\\s+probability|probability\\s+of\\s+winning|implied\\s+probability",
+      "class": "B5",
+      "reason": "probabilita' di vittoria gia' calcolata",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 58,
+      "kind": "content_pattern",
+      "pattern": "\\b1\\s*[x×]\\s*2\\b",
+      "class": "B5",
+      "reason": "quote 1X2",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 3,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 59,
+      "kind": "content_pattern",
+      "pattern": "\\bodds\\b",
+      "class": "B5",
+      "reason": "quote",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 3,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 60,
+      "kind": "content_pattern",
+      "pattern": "\\bquot[ae]\\b[^.\\n]{0,40}\\d[.,]\\d{2}",
+      "class": "B5",
+      "reason": "quote decimali",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 3,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 61,
+      "kind": "content_pattern",
+      "pattern": "\\bpronostic\\w*",
+      "class": "B5",
+      "reason": "pronostico",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 3,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 62,
+      "kind": "domain",
+      "pattern": "tradingeconomics.com",
+      "class": "B6",
+      "reason": "previsioni/consensus su indicatori",
+      "categories": [
+        "economia"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 63,
+      "kind": "url_pattern",
+      "pattern": "investing\\.com/economic-calendar",
+      "class": "B6",
+      "reason": "calendario economico con consensus",
+      "categories": [
+        "economia"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 64,
+      "kind": "url_pattern",
+      "pattern": "/(forecast|consensus|previsioni-)",
+      "class": "B6",
+      "reason": "pagina di previsioni/consensus",
+      "categories": [
+        "economia"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 65,
+      "kind": "forecast_same_indicator",
+      "pattern": "(forecast|previsione|previsioni|consensus|attes[oi]|expected|projection|proiezion\\w+|stim\\w+)",
+      "class": "B6",
+      "reason": "previsione/proiezione sullo stesso indicatore e periodo della domanda",
+      "categories": [
+        "economia"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 66,
+      "kind": "domain",
+      "pattern": "ilmeteo.it",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 67,
+      "kind": "domain",
+      "pattern": "3bmeteo.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 68,
+      "kind": "domain",
+      "pattern": "meteo.it",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 69,
+      "kind": "domain",
+      "pattern": "meteoam.it",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 70,
+      "kind": "domain",
+      "pattern": "windy.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 71,
+      "kind": "domain",
+      "pattern": "yr.no",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 72,
+      "kind": "domain",
+      "pattern": "accuweather.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 73,
+      "kind": "domain",
+      "pattern": "weather.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 74,
+      "kind": "domain",
+      "pattern": "meteoblue.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 75,
+      "kind": "domain",
+      "pattern": "wetter.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 76,
+      "kind": "domain",
+      "pattern": "open-meteo.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 77,
+      "kind": "domain",
+      "pattern": "meteogiornale.it",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 78,
+      "kind": "domain",
+      "pattern": "iconmeteo.it",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 79,
+      "kind": "domain",
+      "pattern": "timeanddate.com",
+      "class": "B7",
+      "reason": "previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 80,
+      "kind": "url_pattern",
+      "pattern": "/(previsioni|forecast|meteo-previsioni)[-/]",
+      "class": "B7",
+      "reason": "pagina di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:42:29.744932+00:00",
+      "active_to": null
+    },
+    {
+      "id": 81,
+      "kind": "forecast_same_indicator",
+      "pattern": "(previsioni|previsione|prevista|previsto|prevede|forecast|allerta|maltempo|bel tempo|temporali|piogge|pioggia in arrivo|arriva)",
+      "class": "B7",
+      "reason": "previsione meteo per la stessa citta' e lo stesso giorno della domanda (anche in una notizia)",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-09-30T20:51:49.732826+00:00",
+      "active_to": null
+    },
+    {
+      "id": 82,
+      "kind": "forecast_same_indicator",
+      "pattern": "(previsioni|previsione|prevista|previsto|prevede|forecast|allerta|attes[oi]|probabilit[àa])",
+      "class": "B7",
+      "reason": "previsione sullo stesso indicatore della domanda (qualita' dell'aria, terremoti) nello stesso periodo",
+      "categories": [
+        "ambiente"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-01T07:35:17.024988+00:00",
+      "active_to": null
+    },
+    {
+      "id": 83,
+      "kind": "domain",
+      "pattern": "meteo5.com",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 84,
+      "kind": "domain",
+      "pattern": "meteomi.com",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 85,
+      "kind": "domain",
+      "pattern": "weather-forecast.com",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 86,
+      "kind": "domain",
+      "pattern": "weather25.com",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 87,
+      "kind": "domain",
+      "pattern": "worldweatherai.com",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 88,
+      "kind": "domain",
+      "pattern": "meteo2.it",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 89,
+      "kind": "domain",
+      "pattern": "meteolive.it",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 90,
+      "kind": "domain",
+      "pattern": "ilmeteo.net",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 91,
+      "kind": "domain",
+      "pattern": "meteo.com",
+      "class": "B7",
+      "reason": "sito di previsioni meteo",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 92,
+      "kind": "url_pattern",
+      "pattern": "/meteo[-/]",
+      "class": "B7",
+      "reason": "sezione meteo di un portale (articoli sul tempo dei prossimi giorni)",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 93,
+      "kind": "title_pattern",
+      "pattern": "(previsioni|previsione|forecast|\b(7|10|14|15) giorni\b|prossimi giorni|weekend|questa settimana|settimana d|in arrivo|\barriva\b|\btorna\b|cambia tutto|maltempo|allerta|ondata|\bdomani\b|day weather)",
+      "class": "B7",
+      "reason": "titolo che annuncia il tempo dei prossimi giorni",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": "2026-10-06T07:50:42.556+00:00"
+    },
+    {
+      "id": 94,
+      "kind": "content_pattern",
+      "pattern": "(nei prossimi giorni|in arrivo|previsioni per|previsto per|prevista per|a partire da (lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)|tendenza meteo|evoluzione meteo)",
+      "class": "B7",
+      "reason": "pagina che descrive il tempo previsto per i prossimi giorni",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 2,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 95,
+      "kind": "title_pattern",
+      "pattern": "\b(prediction|predictions|preview & prediction|betting tips|tips)\b",
+      "class": "B3",
+      "reason": "titolo di pronostico (in inglese)",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": "2026-10-06T07:50:42.666+00:00"
+    },
+    {
+      "id": 96,
+      "kind": "domain",
+      "pattern": "footballodds.io",
+      "class": "B2",
+      "reason": "comparatore di quote e pronostici",
+      "categories": null,
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": null
+    },
+    {
+      "id": 97,
+      "kind": "title_pattern",
+      "pattern": "(comp. quote|comparazione quote|\bquote\b)",
+      "class": "B2",
+      "reason": "pagina di quote della partita",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:49:30.080031+00:00",
+      "active_to": "2026-10-06T07:50:42.8+00:00"
+    },
+    {
+      "id": 98,
+      "kind": "title_pattern",
+      "pattern": "(previsioni|previsione|forecast|\\b(7|10|14|15) giorni\\b|prossimi giorni|weekend|fine settimana|questa settimana|settimana \\d|in arrivo|\\barriva\\b|\\btorna\\b|cambia tutto|maltempo|allerta|ondata|\\bdomani\\b|day weather)",
+      "class": "B7",
+      "reason": "titolo che annuncia il tempo dei prossimi giorni",
+      "categories": [
+        "meteo"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:50:46.230388+00:00",
+      "active_to": null
+    },
+    {
+      "id": 99,
+      "kind": "title_pattern",
+      "pattern": "\\b(prediction|predictions|betting tips|tips)\\b",
+      "class": "B3",
+      "reason": "titolo di pronostico (in inglese)",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:50:46.230388+00:00",
+      "active_to": null
+    },
+    {
+      "id": 100,
+      "kind": "title_pattern",
+      "pattern": "(comp\\. quote|comparazione quote|\\bquote\\b)",
+      "class": "B2",
+      "reason": "pagina di quote della partita",
+      "categories": [
+        "sport"
+      ],
+      "min_hits": 1,
+      "active_from": "2026-10-06T07:50:46.230388+00:00",
+      "active_to": null
+    }
+  ],
+  "predictions": []
+}
